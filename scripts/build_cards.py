@@ -93,8 +93,6 @@ def header():
         c, w = chip(x, 206, label, col)
         b += c
         x += w + 12
-    b += (f'<rect x="{W-218}" y="34" width="176" height="34" rx="17" fill="{GREEN}" fill-opacity="0.16" stroke="{GREEN}" stroke-opacity="0.6"/>'
-          f'<circle cx="{W-198}" cy="51" r="5" fill="{GREEN}"/>' + text(W - 184, 56, "Open to work", 15, GREEN, 700))
     b += text(236, 262, "Junior full-stack engineer  ·  Minna, Nigeria  ·  FUT Minna, Computer Engineering", 14, MUTED)
     return svg(W, 300, b, "Hi, I'm Peter. I build software people trust with their money.")
 
@@ -115,9 +113,9 @@ def terminal():
         ("I build Django and Next.js apps where the money maths has to be right.", MUTED, 400),
         ("", INK, 400),
         ("$ cat now.txt", INK, 700),
-        ("-> Open to junior full-stack, frontend or backend roles and internships", GREEN, 400),
-        ("-> StudyFlow: 400+ students, 168 tests in CI", GREEN, 400),
+                ("-> StudyFlow: 400+ students, 168 tests in CI", GREEN, 400),
         ("-> Benchmarking AI code reviewers on a nine-case protocol", GREEN, 400),
+        ("-> Shipping StudyFlow features weekly: DMs, leaderboard, replies", GREEN, 400),
         ("$", ACCENT, 700),
     ]
     h = 96 + len(rows) * 30
