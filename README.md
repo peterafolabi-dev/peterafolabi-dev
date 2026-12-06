@@ -9,8 +9,6 @@
 
 I'm a junior full-stack engineer in Minna, Nigeria, and a Computer Engineering student at FUT Minna (CGPA 3.79/5). I like the unglamorous parts that make an app safe to depend on: checking payments on the server, letting the database refuse bad data, and writing tests that prove the numbers add up.
 
-**Open to** junior full-stack, frontend or backend roles (remote or in Nigeria) and internships.
-
 <p align="center"><img src="assets/cards/terminal.svg" alt="Who I am and what I am doing now" width="840"></p>
 
 ### What I ship
@@ -40,6 +38,7 @@ Each repo has a case study explaining why I made the choices I did, not just wha
 |---|---|---|
 | <a href="https://oja-ledger.vercel.app"><img src="assets/oja.jpg" alt="Oja Ledger"></a> | <a href="https://travel-stays.vercel.app"><img src="assets/travel.jpg" alt="Travel & Stays"></a> | <a href="https://redcart-ten.vercel.app"><img src="assets/redcart.jpg" alt="RedCart"></a> |
 | <a href="https://studyflow-xt1x.onrender.com"><img src="assets/studyflow.jpg" alt="StudyFlow"></a> | <a href="https://logitrack-demo-kappa.vercel.app"><img src="assets/logitrack.jpg" alt="LogiTrack"></a> | <a href="https://spendwise-topaz-nine.vercel.app"><img src="assets/spendwise.jpg" alt="SpendWise"></a> |
+| <a href="https://halo-store-one.vercel.app"><img src="assets/halo.jpg" alt="HALO"></a> | <a href="https://orbis-atlas-six.vercel.app"><img src="assets/orbis.jpg" alt="ORBIS"></a> | <a href="https://sonara-studio-two.vercel.app"><img src="assets/sonara.jpg" alt="SONARA"></a> |
 
 Full write-ups with the decisions and the mistakes: [case studies on my portfolio](https://portfolio-one-kappa-p2gg1ejjj4.vercel.app/work).
 
