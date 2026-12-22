@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-<a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app"><img src="assets/cards/v2-btn-portfolio.svg" width="23%" alt="btn-portfolio"></a>
-<a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app/Afolabi-Peter-CV.pdf"><img src="assets/cards/v2-btn-cv.svg" width="23%" alt="btn-cv"></a>
+<a href="https://afolabipeter-dev.vercel.app"><img src="assets/cards/v2-btn-portfolio.svg" width="23%" alt="btn-portfolio"></a>
+<a href="https://afolabipeter-dev.vercel.app/Afolabi-Peter-CV.pdf"><img src="assets/cards/v2-btn-cv.svg" width="23%" alt="btn-cv"></a>
 <a href="https://www.linkedin.com/in/afolabipeter-dev"><img src="assets/cards/v2-btn-linkedin.svg" width="23%" alt="btn-linkedin"></a>
 <a href="mailto:afolabiprosper329@gmail.com"><img src="assets/cards/v2-btn-email.svg" width="23%" alt="btn-email"></a>
 </p>
@@ -12,7 +12,7 @@
 <p align="center">
 <b>Afolabi Peter</b>, junior full-stack developer in Minna, Nigeria. I build Django, Next.js and PostgreSQL apps where payments are verified on the server.<br>
 StudyFlow has 438 users, 376 of them active in 30 days. Open to junior roles and internships.<br>
-<a href="mailto:afolabiprosper329@gmail.com">afolabiprosper329@gmail.com</a> · <a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/afolabipeter-dev">LinkedIn</a>
+<a href="mailto:afolabiprosper329@gmail.com">afolabiprosper329@gmail.com</a> · <a href="https://afolabipeter-dev.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/afolabipeter-dev">LinkedIn</a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ StudyFlow has 438 users, 376 of them active in 30 days. Open to junior roles and
 </p>
 <p align="center"><sub>Also: <a href="https://groundtruth-demo-three.vercel.app/">GroundTruth</a>, an evidence checker for public-project claims, and an open pull request to the Proofline TypeScript SDK.</sub></p>
 <p align="center">
-<a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app"><img src="assets/cards/v5-portfolio.svg" width="49%" alt="Portfolio"></a>
+<a href="https://afolabipeter-dev.vercel.app"><img src="assets/cards/v5-portfolio.svg" width="49%" alt="Portfolio"></a>
 <a href="https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-transient-errors"><img src="assets/cards/v5-sdk.svg" width="49%" alt="Proofline SDK fix"></a>
 </p>
 <p align="center">
