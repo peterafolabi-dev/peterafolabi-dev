@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+<b>Afolabi Peter</b>, junior full-stack developer in Minna, Nigeria. I build Django, Next.js and PostgreSQL apps where payments are verified on the server.<br>
+StudyFlow has 438 users, 376 of them active in 30 days. Open to junior roles and internships.<br>
+<a href="mailto:afolabiprosper329@gmail.com">afolabiprosper329@gmail.com</a> · <a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/afolabipeter-dev">LinkedIn</a>
+</p>
+
+<p align="center">
 <img src="assets/cards/v4-h-about.svg" width="100%" alt="About">
 </p>
 <p align="center">
@@ -24,6 +30,7 @@
 <p align="center">
 <a href="https://github.com/peterafolabi-dev/studyflow"><img src="assets/cards/v4-studyflow.svg" width="100%" alt="StudyFlow"></a>
 </p>
+<p align="center"><sub>Also inside StudyFlow: <b>Naija Life</b>, a 3D campus-life game with a server-checked economy and a map of FUT Minna.</sub></p>
 <p align="center">
 <a href="https://github.com/peterafolabi-dev/oja-ledger"><img src="assets/cards/v4-oja.svg" width="100%" alt="Oja Ledger"></a>
 </p>
@@ -54,6 +61,7 @@
 <p align="center">
 <img src="assets/cards/v4-h-more.svg" width="100%" alt="More">
 </p>
+<p align="center"><sub>Also: <a href="https://groundtruth-demo-three.vercel.app/">GroundTruth</a>, an evidence checker for public-project claims, and an open pull request to the Proofline TypeScript SDK.</sub></p>
 <p align="center">
 <a href="https://portfolio-one-kappa-p2gg1ejjj4.vercel.app"><img src="assets/cards/v5-portfolio.svg" width="49%" alt="Portfolio"></a>
 <a href="https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-transient-errors"><img src="assets/cards/v5-sdk.svg" width="49%" alt="Proofline SDK fix"></a>
