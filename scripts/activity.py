@@ -13,6 +13,6 @@ cells = ''
 for i, v in enumerate(days):
     w, d = divmod(i, 7)
     o = 1 if not v else .3 + .7 * min(1, v / (peak * .5))
-    cells += f'<rect x="{440+w*31}" y="{46+d*25}" width="25" height="20" rx="5" fill="{"#2dffb0" if v else "#2a2060"}" fill-opacity="{o:.2f}"/>'
+    cells += f'<rect x="{440+w*31}" y="{46+d*25}" width="25" height="20" rx="5" fill="{"#ff5a3c" if v else "#f6ddd2"}" fill-opacity="{o:.2f}"/>'
 tail = re.search(r'<text x="440" y="30".*?</text>', card).group(0)
 (C/'v5-activity.svg').write_text(card[:card.index('<!--A-->')] + head + cells + tail + '<!--Z--></svg>')
