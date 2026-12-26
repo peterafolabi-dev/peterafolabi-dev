@@ -1,83 +1,72 @@
 <p align="center">
-<img src="assets/cards/v2-hero.svg" width="100%" alt="Afolabi Peter. I build software people trust with their money.">
+<img src="assets/cards/v2-hero.svg" width="100%" alt="Afolabi Peter, full-stack developer in Minna, Nigeria. Software your users can trust.">
 </p>
 
 <p align="center">
-<a href="https://afolabipeter-dev.vercel.app"><img src="assets/cards/v2-btn-portfolio.svg" width="23%" alt="btn-portfolio"></a>
-<a href="https://afolabipeter-dev.vercel.app/Afolabi-Peter-CV.pdf"><img src="assets/cards/v2-btn-cv.svg" width="23%" alt="btn-cv"></a>
-<a href="https://www.linkedin.com/in/afolabipeter-dev"><img src="assets/cards/v2-btn-linkedin.svg" width="23%" alt="btn-linkedin"></a>
-<a href="mailto:afolabiprosper329@gmail.com"><img src="assets/cards/v2-btn-email.svg" width="23%" alt="btn-email"></a>
+<a href="https://afolabipeter-dev.vercel.app"><img src="assets/cards/v2-btn-portfolio.svg" width="23%" alt="Portfolio"></a>
+<a href="https://afolabipeter-dev.vercel.app/Afolabi-Peter-CV.pdf"><img src="assets/cards/v2-btn-cv.svg" width="23%" alt="Download CV"></a>
+<a href="https://www.linkedin.com/in/afolabipeter-dev"><img src="assets/cards/v2-btn-linkedin.svg" width="23%" alt="LinkedIn"></a>
+<a href="mailto:afolabiprosper329@gmail.com"><img src="assets/cards/v2-btn-email.svg" width="23%" alt="Email me"></a>
 </p>
 
-<p align="center">
-<b>Afolabi Peter</b>, junior full-stack developer in Minna, Nigeria. I build Django, Next.js and PostgreSQL apps where payments are verified on the server.<br>
-StudyFlow has 438 users, 376 of them active in 30 days. Open to junior roles and internships.<br>
-<a href="mailto:afolabiprosper329@gmail.com">afolabiprosper329@gmail.com</a> · <a href="https://afolabipeter-dev.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/afolabipeter-dev">LinkedIn</a>
-</p>
+I'm a full-stack developer and Computer Engineering student at FUT Minna, Nigeria. I build Django, Next.js and PostgreSQL apps, and I care most about the parts that must not go wrong: payments, bookings and records.
 
-<p align="center">
-<img src="assets/cards/v4-h-about.svg" width="100%" alt="About">
-</p>
-<p align="center">
-<img src="assets/cards/v4-terminal.svg" width="100%" alt="About Peter">
-</p>
-<p align="center">
-<img src="assets/cards/v3-flow.svg" width="100%" alt="How I handle money">
-</p>
-<p align="center">
-<img src="assets/cards/v4-h-work.svg" width="100%" alt="Work">
-</p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/studyflow"><img src="assets/cards/v4-studyflow.svg" width="100%" alt="StudyFlow"></a>
-</p>
-<p align="center"><sub>Also inside StudyFlow: <b>Naija Life</b>, a 3D campus-life game with a server-checked economy and a map of FUT Minna.</sub></p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/oja-ledger"><img src="assets/cards/v4-oja.svg" width="100%" alt="Oja Ledger"></a>
-</p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/travel-stays"><img src="assets/cards/v4-travel.svg" width="100%" alt="Travel & Stays"></a>
-</p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/Retail-Logistics-Core"><img src="assets/cards/v4-redcart.svg" width="100%" alt="RedCart"></a>
-</p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/LogiTrack"><img src="assets/cards/v4-logitrack.svg" width="100%" alt="LogiTrack"></a>
-</p>
-<p align="center">
-<a href="https://github.com/peterafolabi-dev/Spendwise"><img src="assets/cards/v4-spendwise.svg" width="100%" alt="SpendWise"></a>
-</p>
-<p align="center">
-<img src="assets/cards/v4-h-play.svg" width="100%" alt="Playground">
-</p>
-<p align="center">
-<a href="https://halo-store-one.vercel.app"><img src="assets/cards/v4-halo.svg" width="100%" alt="HALO"></a>
-</p>
-<p align="center">
-<a href="https://orbis-atlas-six.vercel.app"><img src="assets/cards/v4-orbis.svg" width="100%" alt="ORBIS"></a>
-</p>
-<p align="center">
-<a href="https://sonara-studio-two.vercel.app"><img src="assets/cards/v4-sonara.svg" width="100%" alt="SONARA"></a>
-</p>
-<p align="center">
-<img src="assets/cards/v4-h-more.svg" width="100%" alt="More">
-</p>
-<p align="center"><sub>Also: <a href="https://groundtruth-demo-three.vercel.app/">GroundTruth</a>, an evidence checker for public-project claims, and an open pull request to the Proofline TypeScript SDK.</sub></p>
-<p align="center">
-<a href="https://afolabipeter-dev.vercel.app"><img src="assets/cards/v5-portfolio.svg" width="49%" alt="Portfolio"></a>
-<a href="https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-transient-errors"><img src="assets/cards/v5-sdk.svg" width="49%" alt="Proofline SDK fix"></a>
-</p>
-<p align="center">
-<img src="assets/cards/v4-h-tools.svg" width="100%" alt="Toolbox">
-</p>
-<p align="center">
-<img src="assets/cards/v4-tools.svg" width="100%" alt="Tools">
-</p>
-<p align="center">
-<img src="assets/cards/v4-h-stats.svg" width="100%" alt="Activity">
-</p>
-<p align="center">
-<img src="assets/cards/v5-activity.svg" width="100%" alt="Activity">
-</p>
-<p align="center">
-<a href="mailto:afolabiprosper329@gmail.com"><img src="assets/cards/v4-footer.svg" width="100%" alt="Contact"></a>
-</p>
+**Open to junior roles and internships, remote or in Nigeria.** Email [afolabiprosper329@gmail.com](mailto:afolabiprosper329@gmail.com).
+
+## Start with these three
+
+### StudyFlow: a study platform 438 students signed up for
+
+<a href="https://github.com/peterafolabi-dev/studyflow"><img src="assets/cards/v4-studyflow.svg" width="100%" alt="StudyFlow dashboard"></a>
+
+An AI coach that knows each student's courses and deadlines, plus CGPA, attendance, flashcards and exam practice. I built and run it alone.
+
+- 376 students were active in the 30 days to 17 December 2026.
+- Uploads are checked by their bytes, so a renamed `.exe` is rejected.
+- 550+ automated tests run on every push.
+
+[Live site](https://studyflow-xt1x.onrender.com) (can take up to a minute to wake) · [Code](https://github.com/peterafolabi-dev/studyflow) · [Case study](https://afolabipeter-dev.vercel.app/work/studyflow/)
+
+### Oja Ledger: offline books where a changed naira shows
+
+<a href="https://github.com/peterafolabi-dev/oja-ledger"><img src="assets/cards/v4-oja.svg" width="100%" alt="Oja Ledger daily summary"></a>
+
+Double-entry bookkeeping for Nigerian traders that works with no network and never says "debit".
+
+- Each entry is sealed with a SHA-256 hash of the one before it.
+- Money is whole kobo, never decimals.
+- Four accounting rules are each checked against 200 generated trading histories on every push.
+
+[Live demo](https://oja-ledger.vercel.app) · [Code](https://github.com/peterafolabi-dev/oja-ledger) · [Case study](https://afolabipeter-dev.vercel.app/work/oja-ledger/)
+
+### Travel & Stays: bookings the database refuses to double
+
+A marketplace for stays and local tours, built during my MALhub internship with React and Supabase.
+
+- A PostgreSQL exclusion constraint blocks overlapping dates. CI races eight sessions for the same booking and exactly one wins.
+- The server confirms the exact amount and currency with Paystack before a booking counts as paid. Payments run in test mode.
+
+[Live site](https://travel-stays.vercel.app) · [Code](https://github.com/peterafolabi-dev/travel-stays) · [Case study](https://afolabipeter-dev.vercel.app/work/travel-stays/)
+
+## More work
+
+| Project | What it is | Built with | Links |
+|---|---|---|---|
+| **RedCart** | Online store with 103 products and an assistant that answers from real stock and orders. 114 Django tests. | Django, Next.js, PostgreSQL | [Live](https://redcart-ten.vercel.app) · [Code](https://github.com/peterafolabi-dev/Retail-Logistics-Core) |
+| **LogiTrack** | Shipment tracking with bulk CSV import and customer tracking pages. | Django, Celery | [Live](https://logitrack-demo-kappa.vercel.app) · [Code](https://github.com/peterafolabi-dev/LogiTrack) |
+| **SpendWise** | Naira budgets and savings goals, with passkey sign-in. | Django, WebAuthn | [Live](https://spendwise-topaz-nine.vercel.app) · [Code](https://github.com/peterafolabi-dev/Spendwise) |
+| **HALO** | Concept audio store with products you can spin in 3D. | Three.js, GSAP | [Live](https://halo-store-one.vercel.app) · [Code](halo) |
+| **ORBIS** | Interactive 3D Earth with seasons, winds and a quiz. | Three.js, GSAP | [Live](https://orbis-atlas-six.vercel.app) · [Code](orbis) |
+| **SONARA** | Music studio that makes every sound in the browser. | Web Audio, Three.js | [Live](https://sonara-studio-two.vercel.app) · [Code](sonara) |
+| **GroundTruth** | Evidence checker for claims about public projects. | | [Live](https://groundtruth-demo-three.vercel.app/) |
+
+**Open source:** a [retry fix for the Proofline TypeScript SDK](https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-transient-errors), so one failed read no longer ends `waitForReview`.
+
+## Tools
+
+**Languages:** Python, TypeScript, JavaScript<br>
+**Front end:** React, Next.js, Tailwind CSS, Three.js<br>
+**Back end:** Django, PostgreSQL, Supabase, Celery<br>
+**Testing and delivery:** GitHub Actions, property-based tests, Vercel, Render
+
+<img src="assets/cards/v5-activity.svg" width="100%" alt="GitHub contributions over the last year, with the last 13 weeks as a heatmap">
