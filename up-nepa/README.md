@@ -12,3 +12,5 @@ Pull the rope, wire the neighbours, watch the load, and survive till 06:00.
 npm install && npm run dev
 npm test
 ```
+
+Play it: [up-nepa.vercel.app](https://up-nepa.vercel.app)
