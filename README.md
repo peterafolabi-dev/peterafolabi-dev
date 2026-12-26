@@ -52,9 +52,10 @@ A marketplace for stays and local tours, built during my MALhub internship with 
 
 | Project | What it is | Built with | Links |
 |---|---|---|---|
-| **RedCart** | Online store with 103 products and an assistant that answers from real stock and orders. 114 Django tests. | Django, Next.js, PostgreSQL | [Live](https://redcart-ten.vercel.app) · [Code](https://github.com/peterafolabi-dev/Retail-Logistics-Core) |
-| **LogiTrack** | Shipment tracking with bulk CSV import and customer tracking pages. | Django, Celery | [Live](https://logitrack-demo-kappa.vercel.app) · [Code](https://github.com/peterafolabi-dev/LogiTrack) |
-| **SpendWise** | Naira budgets and savings goals, with passkey sign-in. | Django, WebAuthn | [Live](https://spendwise-topaz-nine.vercel.app) · [Code](https://github.com/peterafolabi-dev/Spendwise) |
+| **UP NEPA** | A 3D Lagos street with no light and you own the only generator. Keep it lit till morning. | Three.js, Web Audio | [Live](https://up-nepa.vercel.app) · [Code](up-nepa) |
+| **RedCart** | A Nigerian online shop where you bargain with a 3D market seller who has a secret lowest price. 128 Django tests. | Django, Three.js, Next.js, PostgreSQL | [Live](https://redcart-ten.vercel.app) · [Code](https://github.com/peterafolabi-dev/Retail-Logistics-Core) |
+| **LogiTrack** | Delivery tracking on a 3D map of Nigeria's real roads. Flood one and every truck finds another way. | Django, Three.js | [Live](https://logitrack-demo-kappa.vercel.app) · [Code](https://github.com/peterafolabi-dev/LogiTrack) |
+| **SpendWise** | Names the exact day your money runs out, and reads "2k shawarma, 500 okada". | Django, Canvas, WebAuthn | [Live](https://spendwise-topaz-nine.vercel.app) · [Code](https://github.com/peterafolabi-dev/Spendwise) |
 | **HALO** | Concept audio store with products you can spin in 3D. | Three.js, GSAP | [Live](https://halo-store-one.vercel.app) · [Code](halo) |
 | **ORBIS** | Interactive 3D Earth with seasons, winds and a quiz. | Three.js, GSAP | [Live](https://orbis-atlas-six.vercel.app) · [Code](orbis) |
 | **SONARA** | Music studio that makes every sound in the browser. | Web Audio, Three.js | [Live](https://sonara-studio-two.vercel.app) · [Code](sonara) |
