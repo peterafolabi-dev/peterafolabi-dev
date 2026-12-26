@@ -13,4 +13,4 @@ npm install && npm run dev
 npm test
 ```
 
-Play it: [up-nepa.vercel.app](https://up-nepa.vercel.app)
+Play it: [up-nepa-ebon.vercel.app](https://up-nepa-ebon.vercel.app)

@@ -52,7 +52,7 @@ A marketplace for stays and local tours, built during my MALhub internship with 
 
 | Project | What it is | Built with | Links |
 |---|---|---|---|
-| **UP NEPA** | A 3D Lagos street with no light and you own the only generator. Keep it lit till morning. | Three.js, Web Audio | [Live](https://up-nepa.vercel.app) · [Code](up-nepa) |
+| **UP NEPA** | A 3D Lagos street with no light and you own the only generator. Keep it lit till morning. | Three.js, Web Audio | [Live](https://up-nepa-ebon.vercel.app) · [Code](up-nepa) |
 | **RedCart** | A Nigerian online shop where you bargain with a 3D market seller who has a secret lowest price. 128 Django tests. | Django, Three.js, Next.js, PostgreSQL | [Live](https://redcart-ten.vercel.app) · [Code](https://github.com/peterafolabi-dev/Retail-Logistics-Core) |
 | **LogiTrack** | Delivery tracking on a 3D map of Nigeria's real roads. Flood one and every truck finds another way. | Django, Three.js | [Live](https://logitrack-demo-kappa.vercel.app) · [Code](https://github.com/peterafolabi-dev/LogiTrack) |
 | **SpendWise** | Names the exact day your money runs out, and reads "2k shawarma, 500 okada". | Django, Canvas, WebAuthn | [Live](https://spendwise-topaz-nine.vercel.app) · [Code](https://github.com/peterafolabi-dev/Spendwise) |
