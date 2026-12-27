@@ -85,7 +85,3 @@ A [retry fix for the Proofline TypeScript SDK](https://github.com/peterafolabi-d
 | Back end | Python, Django, REST APIs, Celery, Supabase |
 | Data | PostgreSQL, SQL, migrations, row-level security, IndexedDB |
 | Testing and delivery | Django tests, Vitest, property-based tests, Playwright, GitHub Actions, Vercel, Render |
-
-## My work over the last year
-
-<img src="assets/cards/growth.svg" width="100%" alt="My GitHub contributions month by month over the last year, with a daily heatmap">
