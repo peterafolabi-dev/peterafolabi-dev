@@ -1,6 +1,9 @@
 import { stage } from './stage.js';
 import * as P from './pages.js';
-import { initFx, heroFx } from './fx.js';
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/hanken-grotesk';
+import './style.css';
+import { noise, cut, heard } from './noise.js';
 import { PRODUCTS, byId, COLLECTIONS, BUNDLES } from './catalog.js';
 import { ARTICLES } from './journal.js';
 import { $, $$, fmt, esc, store, S, save, FINISHES, thumb, totals, lineUnit, addToCart, inWish, toggleWish, pushRecent, toast, eta, COUPONS, FREE_OVER } from './core.js';
@@ -83,6 +86,7 @@ document.addEventListener('click', e => {
   if (t.closest('#menuBtn')) { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); return; }
   if (t.closest('#nav a')) { $('#nav').classList.remove('open'); }
   const cp = t.closest('[data-cpn]'); if (cp) { applyCoupon(cp); return; }
+  const pl = t.closest('[data-place]'); if (pl) { noise.go(pl.dataset.place); return; }
   const w = t.closest('[data-wish]');
   if (w) { e.preventDefault(); const id = w.dataset.wish; const on = toggleWish(id); syncHearts(id); toast(on ? 'Saved to wishlist' : 'Removed from wishlist'); if (curSeg === 'wishlist') route(true); return; }
   const a1 = t.closest('[data-add1]');
@@ -123,53 +127,73 @@ function route(internal) {
   const q = new URLSearchParams(qs || '');
   const seg = path.split('/').filter(Boolean);
   curSeg = seg[0] || '';
-  let html, title = 'HALO — concept audio store';
+  let html, title = 'HALO, headphones tested in Lagos noise';
   const keepScroll = !internal && curSeg && (curSeg === 'shop' || curSeg === 'collection') && lastBase === path;
   const y = scrollY;
   if (curSeg !== 'finder' && !internal) fAns = [];
   if (curSeg === 'finder' && !internal && fAns.length && !location.hash.includes('?')) fAns = [];
   switch (curSeg) {
     case '': html = P.home(); break;
-    case 'shop': html = P.shop(q); title = 'Shop · HALO'; break;
-    case 'collection': html = P.collection(seg[1], q); title = (COLLECTIONS.find(c => c.id === seg[1])?.name || 'Collection') + ' · HALO'; break;
-    case 'product': html = P.product(seg[1]); title = (byId(seg[1])?.name || 'Product') + ' · HALO'; if (byId(seg[1])) pushRecent(seg[1]); break;
-    case 'wishlist': html = P.wishlist(); title = 'Wishlist · HALO'; break;
-    case 'compare': html = P.compare(); title = 'Compare · HALO'; break;
-    case 'bundles': html = P.bundles(); title = 'Bundles · HALO'; break;
+    case 'shop': html = P.shop(q); title = 'Shop, HALO'; break;
+    case 'collection': html = P.collection(seg[1], q); title = (COLLECTIONS.find(c => c.id === seg[1])?.name || 'Collection') + ', HALO'; break;
+    case 'product': html = P.product(seg[1]); title = (byId(seg[1])?.name || 'Product') + ', HALO'; if (byId(seg[1])) pushRecent(seg[1]); break;
+    case 'wishlist': html = P.wishlist(); title = 'Wishlist, HALO'; break;
+    case 'compare': html = P.compare(); title = 'Compare, HALO'; break;
+    case 'bundles': html = P.bundles(); title = 'Bundles, HALO'; break;
     case 'finder': html = P.finder(fAns.length, fAns); title = 'Find your HALO'; break;
-    case 'checkout': html = P.checkout(); title = 'Checkout · HALO'; break;
-    case 'confirmation': html = P.confirmation(seg[1]); title = 'Order placed · HALO'; break;
-    case 'orders': html = P.ordersPage(); title = 'Demo orders · HALO'; break;
-    case 'track': html = P.track(q); title = 'Track an order · HALO'; break;
-    case 'account': html = P.account(); title = 'Your demo account · HALO'; break;
-    case 'support': html = P.support(q); title = 'Support · HALO'; break;
-    case 'journal': html = seg[1] ? P.article(seg[1]) : P.journal(); title = (seg[1] ? ARTICLES.find(a => a.id === seg[1])?.title : 'Journal') + ' · HALO'; break;
-    case 'about': html = P.about(); title = 'About · HALO'; break;
+    case 'checkout': html = P.checkout(); title = 'Checkout, HALO'; break;
+    case 'confirmation': html = P.confirmation(seg[1]); title = 'Order placed, HALO'; break;
+    case 'orders': html = P.ordersPage(); title = 'Demo orders, HALO'; break;
+    case 'track': html = P.track(q); title = 'Track an order, HALO'; break;
+    case 'account': html = P.account(); title = 'Your demo account, HALO'; break;
+    case 'support': html = P.support(q); title = 'Support, HALO'; break;
+    case 'journal': html = seg[1] ? P.article(seg[1]) : P.journal(); title = (seg[1] ? ARTICLES.find(a => a.id === seg[1])?.title : 'Journal') + ', HALO'; break;
+    case 'about': html = P.about(); title = 'About, HALO'; break;
     default: html = P.notFound();
   }
   app.innerHTML = html;
   document.title = title;
   if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   lastBase = path;
-  stage.scroll(0);
   $$('.nav a[data-r]').forEach(a => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '#/' + curSeg || (['product', 'collection'].includes(curSeg) && h === '#/shop')); });
   bind(seg, q);
   openDrawer(false); openSearch(false);
 }
 
-function homeFx() {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; heroFx();
-  const sw = $('#swap');
-  if (sw && !reduce) { const w = sw.dataset.w.split('|'); let i = 0; clearInterval(window.__swap); window.__swap = setInterval(() => { if (!document.body.contains(sw)) return clearInterval(window.__swap); sw.classList.add('out'); setTimeout(() => { i = (i + 1) % w.length; sw.textContent = w[i]; sw.classList.remove('out'); }, 350); }, 2200); }
-  $$('[data-count]').forEach(el => { const to = +el.dataset.count; if (reduce) { el.textContent = to; return; } const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
-  const rv = $$('.rv'); if (reduce || !('IntersectionObserver' in window)) { rv.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  rv.forEach(e => io.observe(e));
+const LINES = {
+  park: ['Lagos is loud.', 'Horns, engines and a conductor who has been shouting since 5am.'],
+  gen: ['NEPA took the light.', 'So the whole street put their generators on.'],
+  rain: ['Rain on a zinc roof.', 'Nobody has heard a word since it started.'],
+  market: ['Customer! Customer!', 'Everybody is your friend and nobody is whispering.'],
+};
+function bindHome() {
+  noise.show(true); noise.wear(null);
+  let worn = false, pid = 'halo-one';
+  const draw = () => {
+    if (!$('#wear')) return;
+    const [h, l] = LINES[noise.place.id];
+    $('#htitle').textContent = worn ? 'Better.' : h;
+    $('#hline').textContent = worn ? `Same noise. About ${heard(cut(byId('halo-one')))}% of it reaches you.` : l;
+    $('#hbuy').hidden = !worn;
+    $('#wear').textContent = worn ? 'Take them off' : 'Put them on'; $('#wear').setAttribute('aria-pressed', worn);
+    $('#snd').textContent = noise.playing ? 'Turn the sound off' : 'Turn the sound on'; $('#snd').setAttribute('aria-pressed', noise.playing);
+    $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', b.dataset.place === noise.place.id));
+    $$('[data-listen]').forEach(b => b.setAttribute('aria-pressed', noise.playing && pid === b.dataset.listen && noise.worn));
+  };
+  noise.on(draw);
+  $('#wear').onclick = () => { worn = !worn; pid = 'halo-one'; stage.spin(!worn); if (worn) stage.square(); stage.view(worn ? 'worn' : 'home'); noise.wear(worn ? cut(byId('halo-one')) : null); };
+  $('#snd').onclick = () => noise.toggle();
+  $$('[data-listen]').forEach(b => b.onclick = () => {
+    if (noise.playing && noise.worn && pid === b.dataset.listen) { noise.stop(); return; }
+    pid = b.dataset.listen; noise.wear(cut(byId(pid))); if (!noise.playing) noise.play();
+  });
+  draw();
 }
 
 function bind(seg, q) {
   const s = seg[0];
-  if (!s) homeFx();
+  noise.clear(); noise.stop();
+  if (!s) bindHome(); else noise.show(false);
   if (s === 'checkout') bindCheckout();
   if (s === 'shop' || s === 'collection') bindShop(q, '#/' + seg.join('/'));
   if (s === 'product') bindPdp(byId(seg[1]));
@@ -225,28 +249,30 @@ function bindPdp(p) {
     const cv = $('#sig'); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height, [b, m, t] = p.sig;
     const css = getComputedStyle(document.documentElement);
     c.clearRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(243,237,228,.12)'; c.lineWidth = 1;
+    c.strokeStyle = 'rgba(23,25,28,.14)'; c.lineWidth = 1;
     for (let i = 0; i < 5; i++) { const y = 20 + i * (H - 40) / 4; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     const fx = f => 12 + (Math.log10(f) - Math.log10(20)) / 3 * (W - 24);
     const pts = [[20, b * 0.55], [80, b], [300, (b + m) / 2], [1000, m], [3000, m + 0.06], [8000, t], [20000, t * 0.5]].map(([f, v]) => [fx(f), H - 20 - v * (H - 40)]);
     c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2; c.bezierCurveTo(mx, y0, mx, y1, x1, y1); }
-    c.strokeStyle = css.getPropertyValue('--acc').trim() || '#ff5a2c'; c.lineWidth = 3; c.stroke();
-    c.lineTo(W - 12, H - 6); c.lineTo(12, H - 6); c.closePath(); c.fillStyle = 'rgba(255,90,44,.12)'; c.fill();
-    c.fillStyle = '#9a9288'; c.font = '11px Inter, sans-serif';
+    c.strokeStyle = '#17191c'; c.lineWidth = 3; c.stroke();
+    c.lineTo(W - 12, H - 6); c.lineTo(12, H - 6); c.closePath(); c.fillStyle = 'rgba(23,25,28,.07)'; c.fill();
+    c.fillStyle = '#5b6166'; c.font = '12px Hanken Grotesk Variable, sans-serif';
     [[20, '20 Hz'], [100, '100'], [1000, '1k'], [10000, '10k']].forEach(([f, l]) => c.fillText(l, fx(f) - 8, H - 4));
   };
   const price = () => { const u = p.price + [...sel.addons].reduce((s, a) => s + p.addons.find(x => x.id === a).price, 0); const m = $('#mprice'); if (m) m.textContent = fmt(u * sel.qty); };
   const redraw = () => { panel.innerHTML = P.pdpInner(p); drawSig(); price(); };
   drawSig(); price();
+  noise.on(() => { $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', b.dataset.place === noise.place.id)); const b = $('#tryBtn'); if (b) b.textContent = noise.playing ? 'Stop the noise' : 'Play the noise'; });
   const addNow = () => { addToCart(p.id, sel.color, [...sel.addons], sel.qty); saveCart(); toast(`${p.name} added to cart`); openDrawer(true); };
   $('#mbuy [data-addcart]')?.addEventListener('click', addNow);
   panel.addEventListener('click', e => {
     const c = e.target.closest('[data-c]');
-    if (c) { sel.color = c.dataset.c; stage.color(FINISHES[sel.color]); stage.kick(); redraw(); return; }
+    if (c) { sel.color = c.dataset.c; stage.color(FINISHES[sel.color]); redraw(); return; }
     const n = e.target.closest('[data-n]');
     if (n) { sel.qty = Math.max(1, Math.min(10, sel.qty + +n.dataset.n)); redraw(); return; }
     if (e.target.closest('#add')) { addNow(); return; }
+    if (e.target.closest('#tryBtn')) { if (noise.playing) { noise.stop(); noise.show(false); } else { noise.show(true); noise.wear(cut(p)); noise.play(); } redraw(); return; }
     if (e.target.closest('#exp')) { sel.exp = !sel.exp; stage.explode(sel.exp ? 1 : 0); redraw(); return; }
     if (e.target.closest('#spin')) { const b = $('#spin'); const paused = b.textContent === 'Resume spin'; stage.spin(paused); b.textContent = paused ? 'Pause spin' : 'Resume spin'; return; }
     if (e.target.closest('#share')) { navigator.clipboard?.writeText(location.href).then(() => toast('Link copied'), () => toast('Copy the address bar to share')); }
@@ -294,9 +320,7 @@ function bindCheckout() {
 }
 
 addEventListener('hashchange', () => route(false));
-addEventListener('scroll', () => { if (!location.hash || location.hash === '#/') stage.scroll(Math.min(1, scrollY / (innerHeight * 0.9))); }, { passive: true });
+
 
 renderBadges(); renderDrawer(); renderCmpBar();
 route(false);
-
-initFx();

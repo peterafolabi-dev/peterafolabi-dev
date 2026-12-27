@@ -1,9 +1,5 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { gsap } from 'gsap';
 import { BUILDERS, recolor } from './models.js';
 
@@ -11,7 +7,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = () => innerWidth < 860;
 
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -19,33 +15,18 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#0b0a09');
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.9;
+scene.environmentIntensity = 1.15;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-const key = new THREE.SpotLight(0xffd9c4, 90, 30, 0.5, 0.6);
+const key = new THREE.SpotLight(0xffffff, 110, 30, 0.5, 0.6);
 key.position.set(4, 6, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004;
 scene.add(key);
-const rim = new THREE.PointLight(0xff5a2c, 40, 20);
+const rim = new THREE.PointLight(0xffffff, 26, 20);
 rim.position.set(-5, 1.5, -3);
 scene.add(rim);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: 0.16 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -1.6; floor.receiveShadow = true;
 scene.add(floor);
-
-const N = 450;
-const pg = new THREE.BufferGeometry();
-const pp = new Float32Array(N * 3);
-for (let i = 0; i < N; i++) { pp[i * 3] = (Math.random() - .5) * 22; pp[i * 3 + 1] = (Math.random() - .5) * 12; pp[i * 3 + 2] = (Math.random() - .5) * 14 - 2; }
-pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
-const dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.025, color: 0xffb08f, transparent: true, opacity: 0.5, depthWrite: false }));
-scene.add(dust);
-
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.25, 0.6, 0.9);
-composer.addPass(bloom);
-composer.addPass(new OutputPass());
 
 const S = { x: 0, y: 0, scale: 1, rot: 0, tilt: 0.08, explode: 0, camZ: 8, camY: 0.3, sRot: 0, sY: 0, sScale: 1, spin: 1 };
 const user = { rotY: 0, vel: 0, dragging: false, lastX: 0, tx: 0, ty: 0 };
@@ -54,8 +35,6 @@ let current = null, kindNow = null, visible = true, sizeMul = 1;
 
 function layout() {
   renderer.setSize(innerWidth, innerHeight, false);
-  composer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  composer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
   camera.fov = mobile() ? 42 : 32;
   camera.updateProjectionMatrix();
@@ -91,10 +70,12 @@ function productView() {
   return { x: xAt(free / 2, camZ), y: targetY - base - b.cy * k, scale: k / mul, camZ, camY: 0, explode: 0, rot: 0.3, tilt: 0.1 };
 }
 function view(name) {
-  curView = name;
+  curView = name; floor.visible = visible && name === 'product';
   const m = mobile();
   const v = {
-    home: { x: m ? 0 : xAt(0.8, 8.2), y: m ? 1.3 : -0.1, scale: m ? 0.78 : Math.min(0.85, 0.16 * halfW(8.2)), camZ: m ? 9.5 : 8.2, camY: 0.3, explode: 0, rot: 0.25, tilt: 0.08 },
+    home: { x: 0, y: m ? 0.55 : 0.5, scale: m ? 0.62 : 0.86, camZ: 8.6, camY: 0.1, explode: 0, rot: -0.5, tilt: 0.1 },
+    // you are inside them: one cup each side of the screen, the band over your head
+    worn: { x: 0, y: m ? 0.1 : 0.35, scale: Math.max(0.7, halfW(8.6) / (m ? 1.62 : 1.9)), camZ: 8.6, camY: 0, explode: 0, rot: 0, tilt: 0 },
     product: m ? { x: 0, y: 1.25, scale: 0.9, camZ: 9.5, camY: 0.3, explode: 0, rot: 0.3, tilt: 0.1 } : productView(),
   }[name];
   if (!v) return;
@@ -130,10 +111,10 @@ export const stage = {
     current.cushions.forEach(c => { c.material = leather ? current.mats.leather : current.mats.fabric; });
   },
   explode(v) { gsap.to(S, { explode: v, duration: reduce ? 0 : 1.3, ease: 'power3.inOut', overwrite: 'auto' }); },
-  spin(on) { S.spin = on ? 1 : 0; },
+  spin(on) { gsap.to(S, { spin: on ? 1 : 0, duration: reduce ? 0 : 0.9, overwrite: 'auto' }); },
+  square() { user.vel = 0; gsap.to(user, { rotY: Math.round(user.rotY / (Math.PI * 2)) * Math.PI * 2, duration: reduce ? 0 : 1.1, ease: 'power3.inOut' }); },
   turn() { if (!user.turning) { user.turning = true; user.vel = 0; gsap.to(user, { rotY: user.rotY + Math.PI * 2, duration: reduce ? 0 : 1.8, ease: 'power3.inOut', onComplete: () => { user.turning = false; } }); } },
   scroll(p) { S.sRot = p * Math.PI * 1.4; S.sY = p * 2.2; },
-  kick() { gsap.fromTo(bloom, { strength: 1.6 }, { strength: 0.25, duration: 1.1, ease: 'power3.out' }); },
   drag(el) {
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('a,button,label,input,select,textarea,.panel,.solid')) return;
@@ -150,7 +131,7 @@ addEventListener('pointermove', e => {
 });
 
 const clock = new THREE.Clock();
-let started = false;
+let started = false, blank = false;
 function frame() {
   const t = clock.getElapsedTime();
   if (!user.dragging) { user.rotY += user.vel; user.vel *= 0.94; if (Math.abs(user.vel) < 0.0002) user.vel = 0; }
@@ -159,7 +140,7 @@ function frame() {
     g.visible = visible;
     g.position.x += (S.x - g.position.x) * 0.12;
     g.position.y += ((S.y + S.sY + (g.userData.base || 0)) + Math.sin(t * 0.9) * (reduce ? 0 : 0.05) - g.position.y) * 0.12;
-    g.rotation.y = S.rot + S.sRot + user.rotY + (reduce ? 0 : t * 0.18 * S.spin * (1 - S.explode));
+    g.rotation.y = S.rot + S.sRot + user.rotY + (reduce ? 0 : Math.sin(t * 0.5) * 0.55 * S.spin * (1 - S.explode));
     g.rotation.x += ((S.tilt + user.ty * 0.05) - g.rotation.x) * 0.08;
     g.rotation.z += ((-user.tx * 0.03) - g.rotation.z) * 0.08;
     g.scale.setScalar(S.scale * S.sScale * current.scale * sizeMul);
@@ -167,9 +148,8 @@ function frame() {
   }
   camera.position.set(user.tx * 0.15, S.camY - user.ty * 0.1, S.camZ + S.explode * 2.6);
   camera.lookAt(0, 0, 0);
-  dust.rotation.y = t * 0.02;
-  rim.intensity = 30 + Math.sin(t * 1.2) * 8;
-  if (visible && current) composer.render(); else { renderer.setRenderTarget(null); renderer.clear(); }
+  if (visible && current) renderer.render(scene, camera); else if (!blank) renderer.clear();
+  blank = !(visible && current);
   if (!started) { started = true; document.getElementById('loader').classList.add('done'); }
   requestAnimationFrame(frame);
 }

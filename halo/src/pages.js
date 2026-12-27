@@ -1,6 +1,7 @@
 import { stage } from './stage.js';
 import { PRODUCTS, byId, COLLECTIONS, BUNDLES, CATS, FEATURE_TAGS, ALL_FINISHES, EDITIONS } from './catalog.js';
 import { ARTICLES } from './journal.js';
+import { noise, PLACES, cut, heard, seen } from './noise.js';
 import { $, $$, fmt, esc, S, FINISHES, thumb, totals, inWish, STATES, eta, FREE_OVER, COUPONS } from './core.js';
 
 const PER = 12;
@@ -25,7 +26,7 @@ export function footer() {
   <nav class="fcol"><h4>Shop</h4>${CATS.map(c => `<a href="#/shop?cat=${c}">${c}</a>`).join('')}<a href="#/bundles">Bundles</a></nav>
   <nav class="fcol"><h4>Collections</h4>${COLLECTIONS.slice(0, 6).map(c => `<a href="#/collection/${c.id}">${c.name}</a>`).join('')}</nav>
   <nav class="fcol"><h4>Help</h4><a href="#/support">Support</a><a href="#/track">Track a demo order</a><a href="#/finder">Find your HALO</a><a href="#/journal">Journal</a><a href="#/about">About</a><a href="#/account">Demo account</a></nav>
-  <small class="legal">© 2026 HALO concept · Built with three.js · Prices in Nigerian naira, VAT included · No payment is taken and nothing ships</small></footer>`;
+  <small class="legal">© 2026 HALO concept, built with three.js. Prices in naira with VAT. No payment is taken and nothing ships.</small></footer>`;
 }
 
 function strip(list, title, kicker) {
@@ -35,68 +36,35 @@ function strip(list, title, kicker) {
 const recentProducts = () => S.recent.map(byId).filter(Boolean);
 
 /* ------------------------------------------------------------ home */
+export const TEST = ['halo-one-max', 'halo-one', 'halo-air-pro', 'halo-air', 'halo-one-lite', 'halo-studio'].map(byId).filter(Boolean);
+const why = p => p.tags.includes('anc') ? 'Noise cancelling. It kills the low rumble first.' : p.kind === 'studio' ? 'Open back. It lets the city in on purpose, because the music sounds wider that way.' : 'No noise cancelling. The cushion stops hiss, but rumble walks through.';
+export const placeButtons = () => PLACES.map(p => `<button data-place="${p.id}" aria-pressed="${noise.place.id === p.id}">${p.name}</button>`).join('');
 export function home() {
   stage.hide(false); stage.show('over-ear', FINISHES.Obsidian, '#ff5a2c', 1); stage.view('home'); stage.spin(true); stage.explode(0);
   const base = PRODUCTS.filter(p => !p.edition);
-  const newest = PRODUCTS.filter(p => p.new).slice(0, 4);
-  const sale = PRODUCTS.filter(p => p.was && !p.edition).slice(0, 4);
-  const flag = [...new Set(CATS)].map(c => base.filter(p => p.cat === c).sort((a, b) => b.price - a.price)[0]).filter(Boolean).sort((a, b) => b.price - a.price).slice(0, 3);
-  const eds = EDITIONS.map(e => ({ e, p: byId('halo-one-' + e.id) || PRODUCTS.find(x => x.edition === e.id) }));
-  const mq = ['Free delivery over ' + fmt(FREE_OVER), '30-day returns (concept)', '12-month warranty (concept)', 'Bundle and save up to 10%'];
-  return `<section class="hero">
-    <div class="stagefx" aria-hidden="false"><div class="ringbox" id="ringbox"><span class="rl r1"></span><span class="rl r2"></span><span class="rl r3"></span><span class="xh xh1"></span><span class="xh xh2"></span><span class="xh xh3"></span><span class="xh xh4"></span><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i>
-      <button class="hs hs1" id="hsExp" data-hs="explode"><i></i><span><small>01</small>Explode view</span></button>
-      <button class="hs hs2" id="hsSpin" data-hs="spin"><i></i><span><small>02</small>360° spin</span></button>
-      <button class="hs hs3" id="hsDrv" data-hs="drivers"><i></i><span><small>03</small>Drivers &amp; soundstage</span></button>
-      <div class="hpop" id="hpop" hidden><b>40 mm drivers · 20 Hz–40 kHz</b><p>Flat first, warm second. Wide, open soundstage from angled drivers (concept spec).</p><div class="sstage"><i></i><i></i><i></i></div></div>
-      <div class="swatches" id="swatches" role="group" aria-label="Colour edition"><button class="sw on" data-e="" style="--c:#ff4500" aria-label="Ember" title="Ember"></button>${EDITIONS.map(e => `<button class="sw" data-e="${e.id}" style="--c:${e.accent}" aria-label="${e.name}" title="${e.name}"></button>`).join('')}</div></div></div>
-    <p class="kicker">Concept store · 2026</p>
-    <h1><span>HA</span><span>LO</span></h1>
-    <p class="lede">Obsessive audio for <b class="swap" id="swap" data-w="headphones|earbuds|speakers|studio gear|turntables">headphones</b>. ${PRODUCTS.length} products you can spin, explode and recolour in 3D.</p>
-    <div class="cta-row"><a class="btn pri" href="#/shop"><span>Shop the lineup</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost cur" href="#/finder"><i class="cd"></i><span>Find your HALO</span></a></div>
-    <dl class="hstats"><div class="tele"><dt data-count="${PRODUCTS.length}">0</dt><dd>products</dd><small>SKU // 01</small></div><div class="tele"><dt data-count="${EDITIONS.length}">0</dt><dd>colour editions</dd><small>CLR // 02</small></div><div class="tele"><dt data-count="${BUNDLES.length}">0</dt><dd>bundles</dd><small>SET // 03</small></div><div class="tele"><dt data-count="${COLLECTIONS.length}">0</dt><dd>collections</dd><small>COL // 04</small></div></dl>
-    <div class="hint"><span class="dot"></span> Drag to spin · scroll to explore</div>
+  const start = ['halo-one', 'halo-air', 'halo-pulse', 'halo-spin', 'halo-orb', 'halo-mic', 'halo-bar', 'halo-rift'].map(byId).filter(Boolean);
+  return `<section class="hero" aria-label="Try the headphones in Lagos noise">
+    <div class="hcopy"><h1 id="htitle">Lagos is loud.</h1><p id="hline"></p>
+      <p class="hbuy" id="hbuy"><a href="#/product/halo-one">Get the HALO One, ${fmt(byId('halo-one').price)}</a></p></div>
+    <div class="hctl"><button class="wear" id="wear" aria-pressed="false">Put them on</button>
+      <button class="snd" id="snd" aria-pressed="false">Turn the sound on</button>
+      <div class="places" role="group" aria-label="Choose a noise">${placeButtons()}</div></div>
   </section>
-  <div class="solid">
-    <div class="strip">${[...mq, ...mq].map(t => `<span>${t}</span>`).join('')}</div>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Start in 30 seconds</p><h2>Three ways <em>in.</em></h2></header>
-      <div class="quick">
-        <a href="#/finder"><b>01</b><h3>Find your HALO</h3><p>Four questions about where, how and what you listen to. We match you to a product.</p><i>→</i></a>
-        <a href="#/compare"><b>02</b><h3>Compare side by side</h3><p>Tick up to three products anywhere in the shop and see every spec in one table.</p><i>→</i></a>
-        <a href="#/bundles"><b>03</b><h3>Build a setup</h3><p>${BUNDLES.length} ready-made bundles. Any two products save 5%, any three save 10%.</p><i>→</i></a>
-      </div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Shop by category</p><h2>Find your <em>sound.</em></h2></header>
-      <div class="cats big">${CATS.map(c => { const rep = base.filter(p => p.cat === c).sort((a, b) => b.price - a.price)[0]; return `<a class="cat" href="#/shop?cat=${c}">${rep ? `<img src="${thumb(rep, rep.colors[0])}" alt="" loading="lazy">` : ''}<b>${c}</b><span>${PRODUCTS.filter(p => p.cat === c).length} products</span><i>→</i></a>`; }).join('')}</div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Flagships</p><h2>The <em>top of each range.</em></h2></header>
-      <div class="flag">${flag.map((p, i) => `<article class="fl2"><small>0${i + 1} · ${p.cat}</small><img src="${thumb(p, p.colors[0])}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><ul>${p.features.slice(0, 3).map(f => `<li>${esc(f)}</li>`).join('')}</ul><div class="row"><b>${fmt(p.price)}</b><a class="btn" href="#/product/${p.id}">View in 3D</a></div></article>`).join('')}</div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Best of the lineup</p><h2>Start <em>here.</em></h2></header><div class="grid">${base.filter(p => p.tier === 0).slice(0, 8).map(card).join('')}</div>
-      <div class="cta-row"><a class="btn ghost" href="#/shop">See all ${PRODUCTS.length} products</a></div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Colour editions</p><h2>Every product, <em>four more ways.</em></h2></header>
-      <div class="eds">${eds.map(({ e, p }) => `<a class="ed" href="#/shop?ed=${e.id}" style="--ea:${e.accent}"><img src="${thumb(p, p.colors[0])}" alt="" loading="lazy"><b>${e.name}</b><p>${e.note}</p><span class="sw">${e.colors.map(c => `<i title="${c}"></i>`).join('')}</span><small>${PRODUCTS.filter(x => x.edition === e.id).length} products →</small></a>`).join('')}</div></section>
-    ${strip(newest, 'New <em>editions.</em>', 'Just arrived')}
-    <section class="wrap rv"><header class="sh"><p class="kicker">Collections</p><h2>Shop by <em>moment.</em></h2></header>
-      <div class="cols">${COLLECTIONS.map(c => `<a class="col" href="#/collection/${c.id}"><b>${c.name}</b><span>${PRODUCTS.filter(c.test).length} products</span><p>${c.blurb}</p></a>`).join('')}</div></section>
-    ${strip(sale, 'On <em>offer.</em>', 'Concept price cuts')}
-    <section class="wrap rv band"><div><p class="kicker">Build a setup</p><h2>Bundle <em>and save.</em></h2><p>Add two different products to your cart and save 5%. Add three and save 10%. Or start from one of our ${BUNDLES.length} ready-made bundles.</p></div><a class="btn" href="#/bundles">See bundles</a></section>
-    <section class="wrap feat rv"><header class="sh"><p class="kicker">Why HALO</p><h2>Details you <em>hear.</em></h2></header>
-      <div class="f3">
-        <article><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><h3>Real drivers, real tuning</h3><p>Every product states its driver and how it is tuned, flat first and warm second.</p></article>
-        <article><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><h3>Built to be repaired</h3><p>Replaceable pads, detachable cables, standard screws. Parts are listed on every product page.</p></article>
-        <article><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg><h3>Honest numbers</h3><p>Battery life with noise cancelling on, weight with the pads on. We state how every number is measured.</p></article>
-      </div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">How this demo works</p><h2>A real shop, <em>not a real sale.</em></h2></header>
-      <ol class="steps3"><li><b>1</b><h3>Browse and fill a cart</h3><p>Filters, wishlist, compare and a cart that remembers you in this browser.</p></li><li><b>2</b><h3>Check out with demo details</h3><p>Delivery by Nigerian state, coupons and VAT are all calculated. No payment is taken.</p></li><li><b>3</b><h3>Track a demo order</h3><p>Orders are saved only in your browser. Nothing ships and nobody is charged.</p></li></ol></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Journal</p><h2>Listen <em>closer.</em></h2></header>
-      <div class="arts">${ARTICLES.slice(0, 3).map(a => `<a class="art2" href="#/journal/${a.id}"><small>${a.tag} · ${a.mins} min</small><b>${a.title}</b><p>${a.lede}</p></a>`).join('')}</div>
-      <div class="cta-row"><a class="btn ghost" href="#/journal">All ${ARTICLES.length} articles</a></div></section>
-    <section class="wrap rv"><header class="sh"><p class="kicker">Quick answers</p><h2>Before you <em>ask.</em></h2></header>
-      <div class="faq3">
-        <details><summary>Can I actually buy anything?</summary><p>No. HALO is a concept store: nothing is for sale, no payment is taken and nothing ships.</p></details>
-        <details><summary>Where is my cart and order data stored?</summary><p>Only in this browser (local storage). There is no account, server or database behind the demo.</p></details>
-        <details><summary>Are the reviews and prices real?</summary><p>There are no reviews. Prices are invented concept prices in naira with VAT included.</p></details>
-        <details><summary>What are colour editions?</summary><p>The same product in a limited colourway, with its own accent colour and finishes, priced slightly higher.</p></details>
-      </div></section>
-    ${recentProducts().length ? strip(recentProducts().slice(0, 4), 'Recently <em>viewed.</em>', 'Pick up where you left off') : ''}
+  <div class="solid home">
+    <section class="wrap letin"><h2>How much of the city gets in?</h2>
+      <p class="blurb">Same noise, six pairs. The thinner the letters, the quieter it is. Press one to hear it.</p>
+      <div class="lets">${TEST.map(p => { const c = cut(p); return `<div class="let"><button data-listen="${p.id}" aria-pressed="false"><b>${esc(p.name)}</b><span class="lw" aria-hidden="true">${[0, 1, 2].map(i => { const l = seen(c[i]); return `<i style="font-variation-settings:'wght' ${Math.round(100 + 800 * l)},'wdth' ${Math.round(50 + 100 * l)}">${['VRRRR', 'PEEEN', 'SHAAA'][i]}</i>`; }).join('')}</span></button><p>${why(p)} <a href="#/product/${p.id}">See it, ${fmt(p.price)}</a></p></div>`; }).join('')}</div>
+      <p class="fine">HALO is a concept, so these are design targets, shaped by how each kind of headphone behaves. The sound is made live in your browser.</p></section>
+    <section class="wrap"><h2>Everything else is quiet</h2><div class="grid big">${start.map(card).join('')}</div>
+      <div class="cta-row"><a class="btn" href="#/shop">See all ${PRODUCTS.length} products</a><a class="btn ghost" href="#/finder">Help me choose</a></div></section>
+    <section class="wrap"><h2>Four limited colours</h2>
+      <div class="eds">${EDITIONS.map(e => { const p = byId('halo-one-' + e.id); return `<a class="ed" href="#/shop?ed=${e.id}" style="--ea:${e.accent}"><img src="${thumb(p, p.colors[0])}" alt="" loading="lazy"><b>${e.name}</b><p>${e.note}</p></a>`; }).join('')}</div></section>
+    <section class="wrap"><h2>Where will you wear them?</h2>
+      <div class="cols">${COLLECTIONS.map(c => `<a class="col" href="#/collection/${c.id}"><b>${c.name}</b><span>${PRODUCTS.filter(c.test).length}</span></a>`).join('')}</div></section>
+    <section class="wrap band"><h2>Two things save 5%. Three save 10%.</h2><p class="blurb">Pick your own, or start from one of ${BUNDLES.length} sets.</p><a class="btn" href="#/bundles">See the sets</a></section>
+    <section class="wrap"><h2>Read before you buy</h2>
+      <div class="arts">${ARTICLES.slice(0, 3).map(a => `<a class="art2" href="#/journal/${a.id}"><b>${a.title}</b><p>${a.lede}</p></a>`).join('')}</div></section>
+    ${recentProducts().length ? strip(recentProducts().slice(0, 4), 'You were looking at', '') : ''}
     ${footer()}
   </div>`;
 }
@@ -159,7 +127,7 @@ export function product(id) {
   const rel = [...PRODUCTS.filter(x => x.id !== p.id)].sort((a, b) => ((b.kind === p.kind) - (a.kind === p.kind)) || ((b.cat === p.cat) - (a.cat === p.cat))).slice(0, 4);
   const rec = recentProducts().filter(x => x.id !== p.id).slice(0, 4);
   return `<div class="pdp"><div class="gap" aria-hidden="true"></div><aside class="panel" id="pdp">${pdpInner(p)}</aside></div>
-  <div class="solid">${strip(rel, 'You may <em>like.</em>', 'Also in the lineup')}${strip(rec, 'Recently <em>viewed.</em>', 'Your history')}${footer()}</div>
+  <div class="solid">${strip(rel, 'You may like.', 'Also in the lineup')}${strip(rec, 'Recently viewed.', 'Your history')}${footer()}</div>
   <div class="mbuy" id="mbuy"><div><b>${esc(p.name)}</b><small id="mprice"></small></div><button class="btn" data-addcart>Add to cart</button></div>`;
 }
 export function pdpInner(p) {
@@ -167,7 +135,7 @@ export function pdpInner(p) {
   const col = COLLECTIONS.filter(c => c.test(p) && ['studio', 'home', 'travel', 'sport', 'gaming'].includes(c.id));
   return `<nav class="crumbs"><a href="#/shop">Shop</a> / <a href="#/shop?cat=${p.cat}">${p.cat}</a> / ${esc(p.name)}</nav>
     <p class="kicker">${esc(p.tag)}${p.new ? ' · <b class="new2">New</b>' : ''}</p><h1 class="h1s">${esc(p.name)}</h1>
-    <p class="price">${fmt(unit)} ${p.was ? `<s>${fmt(p.was + (unit - p.price))}</s> <em class="save">Save ${pct(p)}%</em>` : ''}<small>incl. VAT</small></p>
+    <p class="price">${fmt(unit)} ${p.was ? `<s>${fmt(p.was + (unit - p.price))}</s> <b class="save">Save ${pct(p)}%</b>` : ''}<small>incl. VAT</small></p>
     <p class="blurb">${esc(p.blurb)}</p>
     <div class="opt"><span>Finish · <b>${sel.color}</b></span><div class="sw">${p.colors.map(c => `<button data-c="${c}" class="${c === sel.color ? 'on' : ''}" style="--c:${FINISHES[c]}" aria-label="${c}" aria-pressed="${c === sel.color}"></button>`).join('')}</div></div>
     ${p.addons.map(a => `<label class="add"><input type="checkbox" data-a="${a.id}" ${sel.addons.has(a.id) ? 'checked' : ''}><span>${esc(a.name)}</span><b>+ ${fmt(a.price)}</b></label>`).join('')}
@@ -175,6 +143,7 @@ export function pdpInner(p) {
       <button class="heart big${inWish(p.id) ? ' on' : ''}" data-wish="${p.id}" aria-label="Save to wishlist" aria-pressed="${inWish(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></button></div>
     <div class="view"><button class="btn ghost" id="exp">${sel.exp ? 'Reassemble' : 'Explode view'}</button><button class="btn ghost" id="spin">Pause spin</button><button class="btn ghost" id="share">Copy link</button></div>
     <div class="eta"><label>Delivery estimate<select id="etaState"><option value="">Choose state</option>${STATES.map(s => `<option${S.address.state === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label><p id="etaTxt">${S.address.state ? 'Estimated delivery to ' + S.address.state + ': ' + eta(S.address.state) : 'Free delivery over ' + fmt(FREE_OVER) + ', otherwise ₦4,500.'}</p></div>
+    ${cut(p) ? `<div class="tryit"><b>Hear the city through them</b><p id="tryTxt">About ${heard(cut(p))}% of the noise gets in (concept target).</p><button class="btn" id="tryBtn" aria-pressed="${noise.playing && noise.worn}">${noise.playing ? 'Stop the noise' : 'Play the noise'}</button><div class="places" role="group" aria-label="Choose a noise">${placeButtons()}</div></div>` : ''}
     <ul class="ticks">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     ${p.sig[0] ? `<h3 class="sub">Sound signature <small>(illustrative tuning target)</small></h3><canvas id="sig" width="520" height="150" aria-label="Frequency response target curve"></canvas>` : ''}
     <h3 class="sub">Specifications <small>(concept targets)</small></h3>
@@ -206,7 +175,7 @@ export function compare() {
 }
 export function bundles() {
   stage.hide(true);
-  return `<div class="solid page"><section class="wrap"><header class="sh"><p class="kicker">Bundles</p><h1 class="h1s">Bundle <em>and save.</em></h1><p class="blurb">Any two different products save 5% in your cart, any three save 10%. These six bundles are three products each.</p></header>
+  return `<div class="solid page"><section class="wrap"><header class="sh"><p class="kicker">Bundles</p><h1 class="h1s">Bundle and save.</h1><p class="blurb">Any two different products save 5% in your cart, any three save 10%. Each set below has three products.</p></header>
   <div class="bund">${BUNDLES.map(b => { const items = b.items.map(byId); const sum = items.reduce((s, p) => s + p.price, 0); const off = Math.round(sum * 0.1);
     return `<article class="bd"><div class="bimgs">${items.map(p => `<img src="${thumb(p, p.colors[0])}" alt="${esc(p.name)}">`).join('')}</div><h3>${b.name}</h3><p>${b.blurb}</p><ul>${items.map(p => `<li><a href="#/product/${p.id}">${esc(p.name)}</a><span>${fmt(p.price)}</span></li>`).join('')}</ul>
     <div class="row"><span>Bundle price</span><b>${fmt(sum - off)} <s>${fmt(sum)}</s></b></div><button class="btn full" data-bundle="${b.id}">Add bundle · save ${fmt(off)}</button></article>`; }).join('')}</div></section>${footer()}</div>`;
@@ -243,7 +212,7 @@ export function finder(step, ans) {
       return s;
     };
     const top = [...PRODUCTS].map(p => [p, score(p)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
-    return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Your match</p><h1 class="h1s">Meet your <em>HALO.</em></h1><p class="blurb">Based on where you listen, your budget and what you care about most:</p></header>
+    return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Your match</p><h1 class="h1s">Meet your HALO.</h1><p class="blurb">Based on where you listen, your budget and what you care about most:</p></header>
       <div class="grid g3">${top.map(card).join('')}</div><div class="cta-row"><a class="btn ghost" href="#/finder">Start again</a><a class="btn" href="#/shop">Browse everything</a></div></section>${footer()}</div>`;
   }
   const [q, opts] = FQ[step];
@@ -288,7 +257,7 @@ export function track(q) {
       <ol class="tl">${STAGES.map((s, i) => `<li class="${i <= stageIdx ? 'on' : ''}${i === stageIdx ? ' now' : ''}"><i></i><b>${s}</b><small>${i <= stageIdx ? (i === 0 ? new Date(o.date).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' }) : 'Done') : 'Pending'}</small></li>`).join('')}</ol>
       <p class="fine">Destination: ${esc(o.city)}, ${esc(o.state)} · Estimated ${eta(o.state)}</p></div>`;
   }
-  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Track</p><h1 class="h1s">Track a <em>demo order.</em></h1></header>
+  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Track</p><h1 class="h1s">Track a demo order.</h1></header>
   <form id="trackForm" class="inline"><input name="id" placeholder="HALO-XXXXXX" value="${esc(id)}" aria-label="Order ID"><button class="btn">Track</button></form>${body}
   ${!o && S.orders.length ? `<p class="fine">Your orders: ${S.orders.map(x => `<a href="#/track?id=${x.id}">${x.id}</a>`).join(' · ')}</p>` : ''}</section>${footer()}</div>`;
 }
@@ -349,14 +318,14 @@ const FAQ = [
   ['Returns', 'What about returns and warranty?', 'The concept policy is 30 days to return unused products and a 12-month warranty. These are placeholders for a real store to fill in.'],
   ['Returns', 'How would a repair work?', 'HALO is designed to be repaired: pads, cables and batteries are replaceable and the parts are listed on each product page.'],
   ['Prices', 'Does VAT apply?', 'Prices shown include 7.5% VAT, the standard rate in Nigeria. The checkout breaks out the VAT portion.'],
-  ['Products', 'Are the specifications real?', 'No. They are concept design targets chosen to be realistic, not measurements of a shipping product. The sound-signature charts are illustrative.'],
+  ['Products', 'Are the specifications real?', 'No. They are concept design targets chosen to be realistic, not measurements of a shipping product. The same goes for the noise test and the sound-signature charts.'],
   ['Products', 'Why a concept store?', 'It exists to show how a fast, accessible, 3D-driven shop can be built with plain web technology: WebGL, no framework and no image files.'],
 ];
 export function support(q) {
   stage.hide(true);
   const term = (q.get('q') || '').toLowerCase();
   const groups = [...new Set(FAQ.map(f => f[0]))];
-  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Support</p><h1 class="h1s">Questions, <em>answered.</em></h1></header>
+  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">Support</p><h1 class="h1s">Questions, answered.</h1></header>
   <form class="inline" id="faqSearch"><input name="q" placeholder="Search the help centre" value="${esc(q.get('q') || '')}" aria-label="Search help"><button class="btn">Search</button></form>
   ${groups.map(g => { const items = FAQ.filter(f => f[0] === g && (!term || (f[1] + f[2]).toLowerCase().includes(term))); return items.length ? `<h3 class="sub gh">${g}</h3>${items.map(f => `<details class="faq"><summary>${f[1]}</summary><p>${f[2]}</p></details>`).join('')}` : ''; }).join('')}
   <h3 class="sub gh">Contact (demo)</h3><form id="contact" class="form" novalidate><label>Name<input name="name"></label><label>Message<textarea name="msg" rows="4"></textarea></label><button class="btn">Send</button><small class="nmsg" id="cmsg2"></small></form>
@@ -364,7 +333,7 @@ export function support(q) {
 }
 export function journal() {
   stage.hide(true);
-  return `<div class="solid page"><section class="wrap"><header class="sh"><p class="kicker">Journal</p><h1 class="h1s">Listen <em>closer.</em></h1></header>
+  return `<div class="solid page"><section class="wrap"><header class="sh"><p class="kicker">Journal</p><h1 class="h1s">Listen closer.</h1></header>
   <div class="arts big">${ARTICLES.map(a => `<a class="art2" href="#/journal/${a.id}"><small>${a.tag} · ${a.mins} min read</small><b>${a.title}</b><p>${a.lede}</p></a>`).join('')}</div></section>${footer()}</div>`;
 }
 export function article(id) {
@@ -378,7 +347,7 @@ export function article(id) {
 }
 export function about() {
   stage.hide(true);
-  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">About</p><h1 class="h1s">A store with <em>no stock.</em></h1></header>
+  return `<div class="solid page"><section class="wrap narrow"><header class="sh"><p class="kicker">About</p><h1 class="h1s">A store with no stock.</h1></header>
   <p class="blurb">HALO is an invented audio brand, built as a showcase of what a modern web store can feel like: every product is a live 3D model generated from code and the whole site ships with no image files.</p>
   <p class="blurb">The shop is a fully working demo: ${PRODUCTS.length} products, filtering and search, wishlist, side-by-side comparison, bundle and code discounts, a persistent cart, VAT maths, validated checkout, order tracking and an order history. It deliberately stops short of taking money.</p>
   <div class="f3 tight"><article><h3>3D without images</h3><p>Models are assembled from primitives in three.js and rendered live, then snapshotted for the shop grid.</p></article><article><h3>Plain web tech</h3><p>No UI framework. Hash routing, template strings, and local storage for the cart.</p></article><article><h3>Accessible by default</h3><p>Keyboard navigable, labelled controls, reduced-motion respected, readable contrast.</p></article></div></section>${footer()}</div>`;

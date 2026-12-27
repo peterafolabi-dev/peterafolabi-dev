@@ -508,8 +508,8 @@ export function thumbnail(kind, hex, accent, size = 1, rotY = -0.6, tilt = 0.12)
   const scene = new THREE.Scene();
   if (!trEnv) { const pm = new THREE.PMREMGenerator(tr); trEnv = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
   scene.environment = trEnv;
-  const key = new THREE.DirectionalLight(0xffe2cf, 2.6); key.position.set(3, 5, 4); scene.add(key);
-  const rim = new THREE.PointLight(0xff5a2c, 25, 20); rim.position.set(-4, 1, -3); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xffffff, 3); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new THREE.PointLight(0xffffff, 18, 20); rim.position.set(-4, 1, -3); scene.add(rim);
   const model = BUILDERS[kind](accent);
   recolor(model, hex);
   model.group.scale.setScalar(model.scale * size);
