@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/build_cards.py", ".github/workflows/cards.yml"]
+    paths: ["scripts/growth.py", "scripts/build_cards.py", ".github/workflows/cards.yml"]
 permissions:
   contents: write
 jobs:
@@ -21,6 +21,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: python3 scripts/activity.py
+      - run: python3 scripts/growth.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if the cards changed
         run: |
           git config user.name "github-actions[bot]"

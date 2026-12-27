@@ -1,30 +1,63 @@
-# Afolabi Peter
+<a href="https://afolabipeter-dev.vercel.app"><img src="assets/profile/hero.webp" width="100%" alt="Afolabi Peter, full-stack developer. I build and test web apps with React, Next.js, Django and PostgreSQL."></a>
 
-**Full-stack developer** in Nigeria (UTC+1). I build and test web applications with React, Next.js, Django and PostgreSQL. I care most about the parts that must be correct: payments, bookings and user data.
+<h3 align="center"><a href="https://afolabipeter-dev.vercel.app">Portfolio</a> | <a href="https://afolabipeter-dev.vercel.app/Afolabi-Peter-CV.pdf">CV</a> | <a href="https://www.linkedin.com/in/afolabipeter-dev">LinkedIn</a> | <a href="mailto:afolabiprosper329@gmail.com">Email</a></h3>
 
-**Open to remote roles and internships.**
+I'm a full-stack developer in Nigeria (UTC+1). I care most about the parts that must be correct: payments, bookings and user data. My projects have more than 900 automated tests between them.
 
-[Portfolio](https://afolabipeter-dev.vercel.app) | [CV (PDF)](https://afolabipeter-dev.vercel.app/Afolabi-Peter-CV.pdf) | [LinkedIn](https://www.linkedin.com/in/afolabipeter-dev) | [afolabiprosper329@gmail.com](mailto:afolabiprosper329@gmail.com)
-
-## Skills
-
-| Area | Tools |
-|---|---|
-| Front end | React, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js |
-| Back end | Python, Django, REST APIs, Celery, Supabase |
-| Data | PostgreSQL, SQL, migrations, row-level security, IndexedDB |
-| Testing and delivery | Django tests, Vitest, property-based tests, Playwright, GitHub Actions, Vercel, Render |
+**Open to remote roles and internships.** Write to [afolabiprosper329@gmail.com](mailto:afolabiprosper329@gmail.com).
 
 ## Projects
 
-| Project | What it does | How it is tested | Links |
-|---|---|---|---|
-| **StudyFlow** | AI study platform for university students, built and run alone. 438 sign-ups by 17 December 2026. | 550+ tests on every push | [Demo](https://studyflow-xt1x.onrender.com), [Code](https://github.com/peterafolabi-dev/studyflow), [Case study](https://afolabipeter-dev.vercel.app/work/studyflow/) |
-| **Travel & Stays** | Booking marketplace for stays and tours, built with a partner during my MALhub internship. | 8 bookings race for one room and 1 wins; 11 payment tests | [Demo](https://travel-stays.vercel.app), [Code](https://github.com/peterafolabi-dev/travel-stays), [Case study](https://afolabipeter-dev.vercel.app/work/travel-stays/) |
-| **RedCart** | Online store with price negotiation, a Django site and a Next.js storefront. | 135 Django tests, 1,500 simulated buyers | [Demo](https://redcart-ten.vercel.app), [Code](https://github.com/peterafolabi-dev/Retail-Logistics-Core), [Case study](https://afolabipeter-dev.vercel.app/work/redcart/) |
-| **Oja Ledger** | Offline bookkeeping for market traders. Changes to old records can be detected. | 4 accounting rules on 200 generated histories | [Demo](https://oja-ledger.vercel.app), [Code](https://github.com/peterafolabi-dev/oja-ledger), [Case study](https://afolabipeter-dev.vercel.app/work/oja-ledger/) |
-| **LogiTrack** | Delivery dispatch on a 3D map of Nigeria, with my own route-finding. | 60 random trips compared between server and browser | [Demo](https://logitrack-demo-kappa.vercel.app), [Code](https://github.com/peterafolabi-dev/LogiTrack), [Case study](https://afolabipeter-dev.vercel.app/work/logitrack/) |
-| **SpendWise** | Forecasts the date a user's money will run out. Passkey sign-in. | 83 tests | [Demo](https://spendwise-topaz-nine.vercel.app), [Code](https://github.com/peterafolabi-dev/Spendwise), [Case study](https://afolabipeter-dev.vercel.app/work/spendwise/) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://studyflow-xt1x.onrender.com"><img src="assets/profile/studyflow.webp" width="100%" alt="StudyFlow, running"></a>
+<h3>StudyFlow</h3>
+<p>AI study platform for university students. I built it alone and still run it.</p>
+<p><b>Tested:</b> 438 sign-ups by 17 December 2026, 550+ tests on every push</p>
+<p><a href="https://studyflow-xt1x.onrender.com">Live demo</a> | <a href="https://github.com/peterafolabi-dev/studyflow">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/studyflow/">Case study</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://travel-stays.vercel.app"><img src="assets/profile/travel-stays.webp" width="100%" alt="Travel &amp; Stays, running"></a>
+<h3>Travel &amp; Stays</h3>
+<p>Booking marketplace, built with a partner during my MALhub internship.</p>
+<p><b>Tested:</b> 8 bookings race for one room and 1 wins; 11 payment tests</p>
+<p><a href="https://travel-stays.vercel.app">Live demo</a> | <a href="https://github.com/peterafolabi-dev/travel-stays">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/travel-stays/">Case study</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://redcart-ten.vercel.app"><img src="assets/profile/redcart.webp" width="100%" alt="RedCart, running"></a>
+<h3>RedCart</h3>
+<p>Online store where customers can negotiate the price.</p>
+<p><b>Tested:</b> 135 tests, and 1,500 simulated buyers could not beat the lowest price</p>
+<p><a href="https://redcart-ten.vercel.app">Live demo</a> | <a href="https://github.com/peterafolabi-dev/Retail-Logistics-Core">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/redcart/">Case study</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://oja-ledger.vercel.app"><img src="assets/profile/oja-ledger.webp" width="100%" alt="Oja Ledger, running"></a>
+<h3>Oja Ledger</h3>
+<p>Bookkeeping for market traders that works with no internet.</p>
+<p><b>Tested:</b> 4 accounting rules checked on 200 generated histories</p>
+<p><a href="https://oja-ledger.vercel.app">Live demo</a> | <a href="https://github.com/peterafolabi-dev/oja-ledger">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/oja-ledger/">Case study</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://logitrack-demo-kappa.vercel.app"><img src="assets/profile/logitrack.webp" width="100%" alt="LogiTrack, running"></a>
+<h3>LogiTrack</h3>
+<p>Delivery dispatch on a 3D map of Nigeria, with my own route-finding.</p>
+<p><b>Tested:</b> 60 random trips compared between server and browser</p>
+<p><a href="https://logitrack-demo-kappa.vercel.app">Live demo</a> | <a href="https://github.com/peterafolabi-dev/LogiTrack">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/logitrack/">Case study</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://spendwise-topaz-nine.vercel.app"><img src="assets/profile/spendwise.webp" width="100%" alt="SpendWise, running"></a>
+<h3>SpendWise</h3>
+<p>Forecasts the date your money will run out. Passkey sign-in.</p>
+<p><b>Tested:</b> 83 tests</p>
+<p><a href="https://spendwise-topaz-nine.vercel.app">Live demo</a> | <a href="https://github.com/peterafolabi-dev/Spendwise">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/spendwise/">Case study</a></p>
+</td>
+</tr>
+</table>
 
 Payments run in Paystack test mode. StudyFlow can take up to a minute to load the first time.
 
@@ -43,3 +76,16 @@ Payments run in Paystack test mode. StudyFlow can take up to a minute to load th
 ## Open source
 
 A [retry fix for the Proofline TypeScript SDK](https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-read-retries), kept in my fork. The original pull request was closed without being merged.
+
+## Skills
+
+| Area | Tools |
+|---|---|
+| Front end | React, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js |
+| Back end | Python, Django, REST APIs, Celery, Supabase |
+| Data | PostgreSQL, SQL, migrations, row-level security, IndexedDB |
+| Testing and delivery | Django tests, Vitest, property-based tests, Playwright, GitHub Actions, Vercel, Render |
+
+## My work over the last year
+
+<img src="assets/cards/growth.svg" width="100%" alt="My GitHub contributions month by month over the last year, with a daily heatmap">
