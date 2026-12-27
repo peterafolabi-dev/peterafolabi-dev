@@ -1,52 +1,32 @@
-/* Procedural album art: every cover is generated from the rhythm id. No images. */
-let uid = 0;
-export function hash(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-export const hueOf = id => hash(id) % 360;
-const PHOTOS = new Set(['afrohouse', 'afrobeat', 'juju', 'bembe', 'highlife', 'amapiano', 'lofi', 'afrobeats']);
-/* Unsplash photos (hotlinked, per Unsplash guidelines). Credits shown on the About page. */
-export const UNSPLASH = {
-  disco: ['photo-1792253796807-3240774a5ab7', 'Joost Crop', 'smallcamerabigpictures', 'LOJ2F1NcDN0'],
-  house: ['photo-1513563326940-e76e4641069e', 'Jehyun Sung', 'jaysung', 'Y3iX41HX6SI'],
-  dnb: ['photo-1645654495749-db9ba5f1ef23', 'Call Me Fred', 'callmefred', '7oK3pbyEy1s'],
-  trap: ['photo-1735617621342-d65d9c552ca1', 'Jay Dee', 'jdharris', 'FNo5zyx9HzM'],
-  reggaeton: ['photo-1625642471723-12744e6e4211', 'Zetong Li', 'zetong', 'Pm8Qaht8kXU'],
-  techno: ['photo-1774296785946-9d4b887b8c91', 'Kris Tian', 'kris_tian', 'FyNNbm2ExBk'],
-  funk: ['photo-1583916602120-795a82087464', 'Severin Stalder', 'severinstalder', '95GsNG4YCi8'],
-  rock: ['photo-1758176209301-bcb3edd1732e', 'Ruben Zea', '', 'qjX71jCYkCM'],
-  pop: ['photo-1724390265362-c58d0bc7d17a', 'Aditya Sethia', '', 'T0TyVwTLlMA'],
-  ambient: ['photo-1788032769279-eb26f3183e46', 'Krzysztof Kościelny', '', 'KH-sV6pl0Gg'],
-  reggae: ['photo-1710117144312-0111881cdc5a', 'Hassan Kibwana', 'kb_photographic', 'mlflRQCSJWM'],
-  dancehall: ['photo-1593347613940-049a4fb9a291', 'Ian Taylor', 'carrier_lost', 'c77XlOA8gzY'],
-  salsa: ['photo-1600466891878-dd4001252ffd', 'Daniel Lloyd Blunk-Fernández', 'blunkorama', 'LVARJlcdoZI'],
-  merengue: ['photo-1504505278590-428d1acd0f07', 'Robert Collins', 'robbie36', 'DrUguS1oBGU'],
-  cumbia: ['photo-1713450605268-5f8ba67f5b55', 'Nereid Ndreu', 'nereiq', '5F1dhADm__o'],
-  samba: ['photo-1659700570209-6446cca08ad8', 'VENUS MAJOR', 'venusmajor', '5oyJZTs26Dw'],
-  gospel: ['photo-1696946909337-8ff953da87a8', 'Keagan Henman', 'henmankk', 'bd7zgrScrwY'],
-  ska: ['photo-1573219530703-7afb5cc94245', 'Jason Jarrach', 'jasonjarr', 'We5S4UQ4UoI'],
-  shuffle: ['photo-1674824043348-7dd35ef520e7', 'Vikas Raj Yadav', 'vraj247', 'WF1II9nnnaQ'],
-  bossa: ['photo-1604973656089-319e21060591', 'Jaime Dantas', 'jaimedantas', '2kh5PiT0Cdc'],
-  uk2step: ['photo-1692176548571-86138128e36c', 'Lucia Sorrentino', 'lucia_sorrentino', 'M7kR9mfR2EU'],
-  makossa: ['photo-1601979112151-26f9fa4520b5', 'Edouard TAMBA', 'tamba', 'Vovewf5-mvc'],
-  kuduro: ['photo-1573997012414-4d694d0e7e72', 'Emmanuel Zua', 'oldblack', 'OJIDNz2R1Uc'],
-  dubstep: ['photo-1772991274606-78ec5cf7dc1c', 'Andrew Bright', 'andrew_bright', 'Fsh9JBxZTwU'],
-  synthwave: ['photo-1593052289983-6c123686662c', 'Andre Tan', 'andredantan19', 'fShCouMUtRk'],
-  boombap: ['photo-1617618910255-0ff333c8b5d4', 'Velvet', 'te_esse', '7ZBQWCA2kB4'],
-  drill: ['photo-1646150212550-4c9a9f81a7aa', 'Matteo Bellia', 'jorjoson', 'ICxYUeOitkw'],
-  waltz: ['photo-1635476573973-fdb06ca7ad4d', 'Caleb McLean', 'calebmcleanphotography', 'qBbknsDYnLk'],
-};
-const img = (src, extra = '') => `<img class="cvi" src="${src}" alt="" loading="lazy" draggable="false" onerror="this.remove()"${extra}>`;
-export function cover(id, name = '', opts = {}) {
-  if (UNSPLASH[id] && !opts.plain) return `<span class="cvw">${cover(id, name, { ...opts, plain: true })}${img(`https://images.unsplash.com/${UNSPLASH[id][0]}?ixlib=rb-4.1.0&q=80&fm=jpg&fit=crop&crop=entropy&w=640&h=640`)}</span>`;
-  if (PHOTOS.has(id)) return `<img class="cv" src="/img/${id}.jpg" alt="" loading="lazy" draggable="false" style="object-fit:cover">`;
-  const s = hash(id), r = rng(s), h = s % 360, h2 = (h + 40 + (s >> 3) % 80) % 360, g = 'g' + (uid++), style = (s >> 5) % 6;
-  let art = '';
-  if (style === 0) for (let i = 0; i < 7; i++) art += `<circle cx="${70 + r() * 60}" cy="${60 + r() * 50}" r="${14 + i * 14}" fill="none" stroke="hsl(${h2} 90% ${60 + i * 3}% / .55)" stroke-width="${2 + r() * 5}"/>`;
-  else if (style === 1) for (let i = 0; i < 14; i++) { const hh = 20 + r() * 110; art += `<rect x="${12 + i * 13}" y="${150 - hh}" width="9" height="${hh}" rx="4.5" fill="hsl(${(h2 + i * 6) % 360} 90% 62% / .8)"/>`; }
-  else if (style === 2) for (let k = 0; k < 5; k++) { let d = `M0 ${70 + k * 14}`; const a = 8 + r() * 22, f = 0.02 + r() * 0.05, ph = r() * 6; for (let x = 0; x <= 200; x += 5) d += ` L${x} ${(70 + k * 14 + Math.sin(x * f * 6 + ph) * a).toFixed(1)}`; art += `<path d="${d}" fill="none" stroke="hsl(${(h2 + k * 14) % 360} 95% 66% / .75)" stroke-width="3" stroke-linecap="round"/>`; }
-  else if (style === 3) { art += `<circle cx="100" cy="82" r="46" fill="hsl(${h2} 95% 62%)"/>`; for (let i = 0; i < 6; i++) art += `<rect x="0" y="${92 + i * 11}" width="200" height="${2 + i * 1.6}" fill="hsl(${h} 70% 14%)"/>`; }
-  else if (style === 4) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const on = r() > 0.35; art += `<circle cx="${20 + x * 23}" cy="${18 + y * 18}" r="${on ? 5 + r() * 5 : 2}" fill="hsl(${(h2 + x * 8) % 360} 90% 65% / ${on ? 0.85 : 0.3})"/>`; }
-  else for (let i = 0; i < 6; i++) art += `<rect x="${r() * 120}" y="${r() * 100}" width="${40 + r() * 60}" height="${40 + r() * 60}" transform="rotate(${r() * 90} 100 100)" fill="hsl(${(h + i * 25) % 360} 90% 60% / .45)"/>`;
-  const words = String(name).split(/\s+/).slice(0, 3), txt = opts.noText ? '' : words.map((w, i) => `<text x="12" y="${200 - 14 - (words.length - 1 - i) * 22}" font-family="Space Grotesk,system-ui,sans-serif" font-weight="800" font-size="21" fill="#fff" opacity=".95">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`).join('');
-  return `<svg class="cv" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 52%)"/><stop offset="1" stop-color="hsl(${h2} 80% 22%)"/></linearGradient></defs><rect width="200" height="200" fill="url(#${g})"/>${art}<rect y="110" width="200" height="90" fill="#000" opacity=".25"/>${txt}</svg>`;
+/* Adire: Yoruba indigo cloth where the pattern is the part the dye could not reach.
+   A rhythm's cloth is its own beat: each ring is one drum, read clockwise, and a big dot is a hit. */
+import { RHYTHMS } from './rhythms.js';
+const C = { d: '#141d56', i: '#22318a', m: '#5a74cf', p: '#e4eafb', k: '#ff7a2f' };
+const rng = s => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
+const hash = s => { let h = 7; for (const c of String(s)) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h >>> 0; };
+const f = n => n.toFixed(1), T = Math.PI * 2;
+const blob = (x, y, r, R) => `M${f(x - r)} ${f(y)}a${f(r)} ${f(r * (.86 + R() * .28))} 0 1 0 ${f(r * 2)} 0a${f(r)} ${f(r * (.86 + R() * .28))} 0 1 0 ${f(-r * 2)} 0`;
+/* seven hand-drawn-looking motifs on a 100 x 100 square */
+const M = [
+  R => { let d = ''; for (const [r, n, s] of [[40, 22, 3.1], [29, 16, 2.8], [18, 10, 2.6]]) for (let i = 0; i < n; i++) d += blob(50 + r * Math.cos(i / n * T), 50 + r * Math.sin(i / n * T), s * (.8 + R() * .4), R); return d + blob(50, 50, 7, R); },
+  R => { let d = ''; for (let k = 0; k < 8; k++) { const a = k / 8 * T; for (let j = 0; j < 9; j++) { const u = j / 8, w = 9 * Math.sin(u * Math.PI); for (const s of [-1, 1]) d += blob(50 + Math.cos(a) * (9 + u * 36) - Math.sin(a) * w * s, 50 + Math.sin(a) * (9 + u * 36) + Math.cos(a) * w * s, 1.7, R); } } return d + blob(50, 50, 5, R); },
+  R => { let d = ''; for (let i = 0; i < 74; i++) { const a = i * .33, r = 4 + i * .55; d += blob(50 + r * Math.cos(a), 50 + r * Math.sin(a), 1.5 + i * .02, R); } return d; },
+  R => { let d = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if ((x + y) % 2 === 0) d += `M${f(9 + x * 17 + R())} ${f(9 + y * 17 + R())}h${f(13 + R())}l${f(R() - .5)} ${f(13 + R())}h${f(-13 - R())}z`; else d += blob(16 + x * 17, 16 + y * 17, 3, R); return d; },
+  R => { let d = ''; for (let i = 0; i < 9; i++) { const y = 8 + i * 10.5; d += `M7 ${f(y + R())}`; for (let x = 7; x <= 93; x += 8.6) d += `L${f(x + 4.3)} ${f(y - 5 + R())}L${f(x + 8.6)} ${f(y + R())}`; for (let x = 93; x >= 7; x -= 8.6) d += `L${f(x - 4.3)} ${f(y - 1.6 + R())}L${f(x - 8.6)} ${f(y + 3.4 + R())}`; d += 'z'; } return d; },
+  R => { let d = ''; for (let k = 0; k < 24; k++) { const a = k / 24 * T, w = k % 2 ? .05 : .08, r1 = 14, r2 = k % 2 ? 34 : 45; d += `M${f(50 + r1 * Math.cos(a - w))} ${f(50 + r1 * Math.sin(a - w))}L${f(50 + r2 * Math.cos(a + (R() - .5) * .04))} ${f(50 + r2 * Math.sin(a))}L${f(50 + r1 * Math.cos(a + w))} ${f(50 + r1 * Math.sin(a + w))}z`; } return d + blob(50, 50, 8, R); },
+  R => { let d = ''; const fish = (x, y, s) => { d += `M${f(x - 17 * s)} ${f(y)}Q${f(x)} ${f(y - 14)} ${f(x + 15 * s)} ${f(y)}L${f(x + 24 * s)} ${f(y - 8 + R())}L${f(x + 22 * s)} ${f(y + 8)}L${f(x + 15 * s)} ${f(y)}Q${f(x)} ${f(y + 14)} ${f(x - 17 * s)} ${f(y)}z`; }; fish(30, 20, 1); fish(68, 50, -1); fish(30, 80, 1); for (const [x, y] of [[76, 16], [88, 24], [14, 46], [26, 54], [76, 78], [88, 86]]) d += blob(x, y, 3, R); return d; },
+];
+const edge = R => { let d = ''; for (let i = 0; i < 17; i++) { const q = 2 + i * 6; for (const [x, y] of [[q, 1.6], [q, 98.4], [1.6, q], [98.4, q]]) d += blob(x, y, .95, R); } return d; };
+const LOOK = [[C.i, C.p], [C.d, C.m], [C.m, C.d], [C.i, C.m], [C.d, C.p]];
+export function tile(seed, look = seed % 5) { const R = rng(seed + 11), [bg, fg] = LOOK[look % 5]; return `<rect width="100" height="100" fill="${bg}"/><path fill="${fg}" d="${M[seed % M.length](R)}${edge(R)}"/>`; }
+export const tileSvg = (seed, look, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${tile(seed, look)}</svg>`;
+
+const RINGS = ['kick', 'snare', 'clap', 'hat', 'conga', 'bell', 'shaker'];
+const cache = {};
+export function cover(id) {
+  if (cache[id]) return cache[id];
+  const r = RHYTHMS.find(x => x.id === id), h = hash(id), [bg, fg] = LOOK[[0, 4, 2, 0, 4][h % 5]]; if (!r) return (cache[id] = tileSvg(h, 0));
+  const R = rng(h); let d = '', rad = 43; const used = RINGS.filter(k => /x/i.test(r.drums[k] || '')), gap = Math.min(8.5, 38 / used.length);
+  used.forEach(k => { const s = (r.drums[k] || '').replace(/\s/g, ''); for (let i = 0; i < r.len; i++) { const a = i / r.len * T - T / 4, c = s[i], big = Math.min(gap * .46, rad * Math.PI / r.len * .92); d += blob(50 + rad * Math.cos(a), 50 + rad * Math.sin(a), c === 'X' ? big * 1.12 : c === 'x' ? big : .75, R); } rad -= gap; });
+  return (cache[id] = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><path fill="${fg}" d="${d}${edge(R)}"/></svg>`);
 }

@@ -56,9 +56,9 @@ Payments on RedCart and Travel & Stays run in Paystack test mode, so no real mon
 
 ## Three experiments
 
-- **HALO**, an audio shop where you spin and pull apart the products in 3D. [Open it](https://halo-store-one.vercel.app) or [read the code](halo).
-- **ORBIS**, a 3D Earth with seasons, winds and a quiz. [Open it](https://orbis-atlas-six.vercel.app) or [read the code](orbis).
-- **SONARA**, a music studio where the browser makes every sound. [Open it](https://sonara-studio-two.vercel.app) or [read the code](sonara).
+- **HALO**: Lagos noise plays, you put the headphones on, and the city goes quiet. [Open it](https://halo-store-one.vercel.app) or [read the code](halo).
+- **ORBIS**: drag Nigeria or Greenland across a real map and see how big they truly are. [Open it](https://orbis-atlas-six.vercel.app) or [read the code](orbis).
+- **SONARA**: type your name and a talking drum plays it. [Open it](https://sonara-studio-two.vercel.app) or [read the code](sonara).
 
 ## How I work
 
