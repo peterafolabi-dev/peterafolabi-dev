@@ -13,8 +13,8 @@ I'm a full-stack developer in Nigeria (UTC+1). I care most about the parts that 
 <td width="50%" valign="top">
 <a href="https://studyflow-xt1x.onrender.com"><img src="assets/profile/studyflow.webp" width="100%" alt="StudyFlow, running"></a>
 <h3>StudyFlow</h3>
-<p>AI study platform for university students. I built it alone and still run it.</p>
-<p><b>Tested:</b> 438 sign-ups by 17 December 2026, 550+ tests on every push</p>
+<p>AI study platform for university students, built and run alone. 438 sign-ups by 17 December 2026.</p>
+<p><b>Tested:</b> 550+ tests on every push</p>
 <p><a href="https://studyflow-xt1x.onrender.com">Live demo</a> | <a href="https://github.com/peterafolabi-dev/studyflow">Code</a> | <a href="https://afolabipeter-dev.vercel.app/work/studyflow/">Case study</a></p>
 </td>
 <td width="50%" valign="top">
