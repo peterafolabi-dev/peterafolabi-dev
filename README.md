@@ -61,9 +61,10 @@ I'm a full-stack developer in Nigeria (UTC+1). I care most about the parts that 
 
 Payments run in Paystack test mode. StudyFlow can take up to a minute to load the first time.
 
-## In progress
+## Also
 
-- **KingiMaster Live**: ticketing and live voting for an online music event in January 2027. Private code, 133 tests. [Demo](https://kingimaster-live.vercel.app)
+- **WAHALA**: a concept drink brand with a 3D can, a drivable Lagos street, an advert and test ordering. [Live](https://drink-wahala.vercel.app), [Code](https://github.com/peterafolabi-dev/wahala)
+- **Last Mic**: ticketing and live voting for a concept rap battle event. Private code, 133 tests. [Demo](https://kingimaster-live.vercel.app)
 - **WeatherNow**: weather dashboard from my SkillMe internship. [Demo](https://weather-row.vercel.app), [Code](https://github.com/peterafolabi-dev/Weather-row)
 - **GroundTruth**: prototype that checks whether a public project in a budget can be verified. [Demo](https://groundtruth-demo-three.vercel.app)
 
