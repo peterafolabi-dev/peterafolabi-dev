@@ -1,5 +1,3 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { declinationDeg, dayHours, fmtHM, fmtClock, dateLabel, MONTH_STARTS } from './astro.js';
 import { COUNTRIES, PLANETS, GRAVITY_BODIES, RECORDS, PLATES, BOUNDARIES, BIOMES, TIMELINE, GLOSSARY, CLOCKS, ATM_LAYERS, ATM_TABLE, ALT_LANDMARKS, QUIZ } from './data.js';
 
@@ -8,18 +6,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const n0 = n => Math.round(n).toLocaleString('en-US');
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const reveal = el => ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => el.classList.add('in') });
-
-/* ------------------------------------------------------------ contents overlay */
-function toc() {
-  const secs = $$('main .sec[data-t]');
-  $('#tocGrid').innerHTML = secs.map((s, i) => `<a href="#${s.id}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(s.dataset.t)}</a>`).join('');
-  const box = $('#toc'), open = v => { box.hidden = !v; document.body.classList.toggle('lock', v); $('#tocBtn').setAttribute('aria-expanded', v); };
-  $('#tocBtn').addEventListener('click', () => open(box.hidden));
-  $('#tocX').addEventListener('click', () => open(false));
-  box.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
-}
 
 /* ------------------------------------------------------------ day length chart */
 function dayChart(sunState) {
@@ -34,21 +20,21 @@ function dayChart(sunState) {
   function draw() {
     const lat = +slider.value; $('#dlv').textContent = `${Math.abs(lat).toFixed(lat % 1 ? 2 : 0)}° ${lat >= 0 ? 'N' : 'S'}`;
     ctx.clearRect(0, 0, W, H);
-    ctx.font = '11px "DM Mono", monospace'; ctx.fillStyle = '#8a9bb8'; ctx.strokeStyle = 'rgba(160,200,255,.14)'; ctx.lineWidth = 1;
+    ctx.font = '14px "Atkinson Hyperlegible Next Variable", sans-serif'; ctx.fillStyle = '#33506a'; ctx.strokeStyle = 'rgba(13,43,69,.14)'; ctx.lineWidth = 1;
     for (let h = 0; h <= 24; h += 6) { ctx.beginPath(); ctx.moveTo(padL, Y(h)); ctx.lineTo(W - padR, Y(h)); ctx.stroke(); ctx.fillText(h + ' h', 2, Y(h) + 4); }
-    MONTH_STARTS.forEach(([m, d]) => { ctx.fillText(m, X(d) + 2, H - 8); ctx.beginPath(); ctx.moveTo(X(d), Y(24)); ctx.lineTo(X(d), Y(0)); ctx.strokeStyle = 'rgba(160,200,255,.07)'; ctx.stroke(); });
-    presets.forEach(p => { stroke(curve(p), 'rgba(160,200,255,.25)', 1, [4, 4]); stroke(curve(-p), 'rgba(160,200,255,.12)', 1, [4, 4]); });
+    MONTH_STARTS.forEach(([m, d]) => { ctx.fillText(m, X(d) + 2, H - 8); ctx.beginPath(); ctx.moveTo(X(d), Y(24)); ctx.lineTo(X(d), Y(0)); ctx.strokeStyle = 'rgba(13,43,69,.07)'; ctx.stroke(); });
+    presets.forEach(p => { stroke(curve(p), 'rgba(13,43,69,.25)', 1, [4, 4]); stroke(curve(-p), 'rgba(13,43,69,.12)', 1, [4, 4]); });
     const pts = curve(lat);
     ctx.lineTo(X(365), Y(0)); ctx.lineTo(X(1), Y(0));
-    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineTo(X(365), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.closePath(); ctx.fillStyle = 'rgba(92,200,255,.12)'; ctx.fill();
-    stroke(pts, '#5cc8ff', 2.5);
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineTo(X(365), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.closePath(); ctx.fillStyle = 'rgba(240,67,42,.14)'; ctx.fill();
+    stroke(pts, '#f0432a', 2.5);
     const dec = declinationDeg(sunState.day), dh = dayHours(lat, dec);
-    ctx.strokeStyle = 'rgba(255,210,74,.7)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(sunState.day), Y(24)); ctx.lineTo(X(sunState.day), Y(0)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.arc(X(sunState.day), Y(dh), 5, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(13,43,69,.7)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(sunState.day), Y(24)); ctx.lineTo(X(sunState.day), Y(0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#0d2b45'; ctx.beginPath(); ctx.arc(X(sunState.day), Y(dh), 5, 0, 7); ctx.fill();
     let mx = 0, mn = 24; for (let d = 1; d <= 365; d++) { const v = dayHours(lat, declinationDeg(d)); mx = Math.max(mx, v); mn = Math.min(mn, v); }
     const rise = 12 - dh / 2, set = 12 + dh / 2, elev = Math.max(0, 90 - Math.abs(lat - dec));
     const polar = dh === 0 ? 'Polar night' : dh === 24 ? 'Midnight Sun' : null;
-    $('#dayread').innerHTML = `<div><small>${dateLabel(sunState.day)} · day length</small><b>${polar || fmtHM(dh)}</b></div>
+    $('#dayread').innerHTML = `<div><small>${dateLabel(sunState.day)} day length</small><b>${polar || fmtHM(dh)}</b></div>
       <div><small>Sunrise / sunset (solar time)</small><b>${polar ? '—' : fmtClock(rise) + ' / ' + fmtClock(set)}</b></div>
       <div><small>Sun at local noon</small><b>${polar === 'Polar night' ? 'below horizon' : elev.toFixed(1) + '° high'}</b></div>
       <div><small>Longest / shortest day</small><b>${fmtHM(mx)} / ${fmtHM(mn)}</b></div>`;
@@ -107,7 +93,7 @@ function records() {
 /* ------------------------------------------------------------ plates, biomes, glossary */
 function plates() {
   const max = Math.max(...PLATES.map(p => p[1]));
-  $('#plateList').innerHTML = PLATES.map(([n, a, s, d]) => `<div class="pl"><b>${n}</b><i style="--w:${(a / max * 100).toFixed(0)}%"></i><span>${a} M km² · moves ${s} cm/year</span><p>${d}</p></div>`).join('');
+  $('#plateList').innerHTML = PLATES.map(([n, a, s, d]) => `<div class="pl"><b>${n}</b><i style="--w:${(a / max * 100).toFixed(0)}%"></i><span>${a} M km² and moves ${s} cm/year</span><p>${d}</p></div>`).join('');
   $('#bounds').innerHTML = BOUNDARIES.map(([n, d, e]) => `<div><b>${n}</b><p>${d}</p><small>${e}</small></div>`).join('');
 }
 function biomes() {
@@ -123,12 +109,12 @@ function glossary() {
 function system() {
   $('#sysBody').innerHTML = PLANETS.map(p => `<tr><th scope="row"><i style="background:${p[7]}"></i>${p[0]}</th><td>${n0(p[1])} km</td><td>${p[2]} m/s²</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]} °C</td><td>${p[6]} AU</td></tr>`).join('');
   const cv = $('#sizes'), g = cv.getContext('2d'), W = cv.width, H = cv.height, scale = 66 / 69911;
-  g.clearRect(0, 0, W, H); let x = 18; g.font = '11px "DM Mono", monospace'; g.textAlign = 'center';
+  g.clearRect(0, 0, W, H); let x = 18; g.font = '14px "Atkinson Hyperlegible Next Variable", sans-serif'; g.textAlign = 'center';
   PLANETS.slice().sort((a, b) => b[1] - a[1]).forEach(p => {
     const r = Math.max(2, p[1] * scale), lw = g.measureText(p[0]).width, half = Math.max(r, lw / 2); x += half;
     g.fillStyle = p[7]; g.beginPath(); g.arc(x, H / 2 - 8, r, 0, 7); g.fill();
-    if (p[0] === 'Earth') { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, H / 2 - 8, r + 4, 0, 7); g.stroke(); }
-    g.fillStyle = '#8a9bb8'; g.fillText(p[0], x, H - 12); x += half + 14;
+    if (p[0] === 'Earth') { g.strokeStyle = '#0d2b45'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, H / 2 - 8, r + 4, 0, 7); g.stroke(); }
+    g.fillStyle = '#33506a'; g.fillText(p[0], x, H - 12); x += half + 14;
   });
   const out = $('#wout'), inp = $('#wkg');
   function calc() {
@@ -156,7 +142,7 @@ function clocks() {
         if (part) off = part.value.replace('GMT', 'UTC');
         const h = +t.slice(0, 2), day = h >= 6 && h < 18;
         const c = cells[i]; c.className = 'clk ' + (day ? 'day' : 'night');
-        c.children[0].textContent = n; c.children[1].textContent = t; c.children[2].textContent = d; c.children[3].textContent = `${off} · ${day ? 'daytime' : 'night'}`;
+        c.children[0].textContent = n; c.children[1].textContent = t; c.children[2].textContent = d; c.children[3].textContent = `${off}, ${day ? 'daytime' : 'night'}`;
       } catch { cells[i].children[0].textContent = n + ' (unavailable)'; }
     });
   }
@@ -204,11 +190,11 @@ function quiz() {
   function start() { set = shuffle(QUIZ).slice(0, ROUND).map(([q, a, w, why]) => ({ q, opts: shuffle([a, ...w]), a, why })); i = 0; score = 0; streak = 0; best = 0; render(); }
   function render() {
     if (i >= set.length) {
-      box.innerHTML = `<div class="final"><b>${score} / ${set.length}</b><p>${score === set.length ? 'Perfect. You could draw the atlas yourself.' : score >= 6 ? 'Strong geography.' : score >= 4 ? 'Solid. A few more probes of the globe and you will have it.' : 'Scroll up, explore the globe and the numbers, then try again.'} Best streak: ${best}.</p><button id="again">New round (${QUIZ.length} questions in the pool)</button></div>`;
+      box.innerHTML = `<div class="final"><b>${score} / ${set.length}</b><p>${score === set.length ? 'Perfect. You could draw the atlas yourself.' : score >= 6 ? 'Strong geography.' : score >= 4 ? 'Solid. A bit more time on the map and you will have it.' : 'Go and drag some countries, then try again.'} Best streak: ${best}.</p><button id="again">New round (${QUIZ.length} questions in the pool)</button></div>`;
       $('#again').onclick = start; return;
     }
     const Q = set[i];
-    box.innerHTML = `<div class="top"><span>Question ${i + 1} of ${set.length}</span><span>Score ${score}${streak > 1 ? ' · streak ' + streak : ''}</span></div><div class="q">${esc(Q.q)}</div><div class="opts">${Q.opts.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+    box.innerHTML = `<div class="top"><span>Question ${i + 1} of ${set.length}</span><span>Score ${score}${streak > 1 ? ', streak ' + streak : ''}</span></div><div class="q">${esc(Q.q)}</div><div class="opts">${Q.opts.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
     const btns = $$('.opts button', box);
     btns.forEach(b => b.onclick = () => {
       btns.forEach(x => { x.disabled = true; if (Q.opts[+x.dataset.j] === Q.a) x.classList.add('ok'); });
@@ -221,8 +207,7 @@ function quiz() {
 }
 
 export function initExtras({ sunState }) {
-  toc(); countries(); records(); plates(); biomes(); glossary(); system(); clocks(); timeline(); atmosphere(); quiz();
-  $$('.rbars, .pl, .evs').forEach(reveal);
+  countries(); records(); plates(); biomes(); glossary(); system(); clocks(); timeline(); atmosphere(); quiz();
   const redraw = dayChart(sunState);
   return { onSun: redraw };
 }
