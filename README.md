@@ -17,7 +17,7 @@ I'm a full-stack developer in Nigeria. I work in Django, React, Next.js and Post
 <tr>
 <td width="50%" valign="top">
 <a href="https://studyflow-xt1x.onrender.com"><img src="assets/danfo/studyflow.webp" width="100%" alt="StudyFlow, running"></a>
-<p>An AI study coach that knows each student’s courses and deadlines. 550+ tests run on every push. The first load can take a minute.</p>
+<p>Shares your topics out over the nights you have left. 438 students have signed up. 550+ tests run on every push. The first load can take a minute.</p>
 <p><a href="https://studyflow-xt1x.onrender.com"><b>Open it</b></a> &nbsp; <a href="https://github.com/peterafolabi-dev/studyflow">Code</a> &nbsp; <a href="https://afolabipeter-dev.vercel.app/work/studyflow/">How I built it</a></p>
 </td>
 <td width="50%" valign="top">
@@ -34,7 +34,7 @@ I'm a full-stack developer in Nigeria. I work in Django, React, Next.js and Post
 </td>
 <td width="50%" valign="top">
 <a href="https://oja-ledger.vercel.app"><img src="assets/danfo/oja-ledger.webp" width="100%" alt="Oja Ledger, running"></a>
-<p>Offline books for market traders. Every sale is sealed with the hash of the one before it, in whole kobo.</p>
+<p>An offline exercise book for market traders. Every line is sewn to the one before it with a hash, in whole kobo.</p>
 <p><a href="https://oja-ledger.vercel.app"><b>Open it</b></a> &nbsp; <a href="https://github.com/peterafolabi-dev/oja-ledger">Code</a> &nbsp; <a href="https://afolabipeter-dev.vercel.app/work/oja-ledger/">How I built it</a></p>
 </td>
 </tr>
