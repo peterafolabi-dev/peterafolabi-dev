@@ -76,13 +76,32 @@ function applyFilter() { if (ctx) bands.forEach((b, i) => b.gain.setTargetAtTime
 /* ---------------------------------------------------------------- the wall of letters */
 const wall = document.getElementById('wall'); let rows = [], raf = 0, on = false, t0 = 0, L = [1, 1, 1];
 function paint() {
-  wall.innerHTML = place.rows.map(r => `<div>${(r.w + ' ').repeat(Math.ceil(26 / r.w.length))}</div>`).join('');
-  rows = place.rows.map((r, i) => ({ ...r, el: wall.children[i], e: .5, last: -1, n: 0 }));
+  wall.innerHTML = place.rows.map(r => `<div><span>${r.w}</span></div>`).join('');
+  rows = place.rows.map((r, i) => ({ ...r, el: wall.children[i].firstChild, e: .5, last: -1, n: 0 }));
+  fit();
   const st = document.documentElement.style; st.setProperty('--loud', place.bg); st.setProperty('--word', place.word); st.setProperty('--ink', place.ink);
 }
+/* The words and the headset never share a space. On a wide screen the words keep to the left of it,
+   on a phone two sit above it and two below. Each word may grow until it fills its own space. */
+let room = 0, K = 0;
+function fit() {
+  const probe = document.createElement('span'); probe.style.cssText = 'position:fixed;left:0;top:0;width:max-content;visibility:hidden;white-space:pre;font-family:' + getComputedStyle(wall.firstChild).fontFamily; document.body.append(probe);
+  room = innerWidth < 860 ? innerWidth - 32 : innerWidth * .56;
+  for (const r of rows) {
+    r.el.style.fontSize = ''; r.max = 150;
+    probe.textContent = r.w; probe.style.fontSize = getComputedStyle(r.el).fontSize;
+    const wide = v => { probe.style.fontVariationSettings = `"wght" 900,"wdth" ${v}`; return probe.getBoundingClientRect().width; };
+    while (r.max > 50 && wide(r.max) > room) r.max -= 5;
+    const w = wide(r.max); if (w > room) r.el.style.fontSize = parseFloat(probe.style.fontSize) * room / w + 'px';
+  }
+  probe.remove();
+}
+document.fonts?.ready.then(() => { if (on) fit(); });
+let lastW = innerWidth; addEventListener('resize', () => { if (on && innerWidth !== lastW) { lastW = innerWidth; fit(); } });
 function tick(now) {
   if (!on) return; raf = requestAnimationFrame(tick);
-  const t = (now - t0) / 1000;
+  const t = (now - t0) / 1000, mid = wall.clientWidth / 2 - wall.firstChild.offsetLeft;
+  K += ((filt[0] > 12 ? 1 : 0) - K) * .06; // 1 = worn: the words shrink into the middle, between the cups
   for (const r of rows) {
     if (r.hum) r.e = .62 + .38 * Math.abs(Math.sin(t * r.hum * Math.PI * .5)) * (.8 + .2 * Math.sin(t * 1.7 + r.band));
     else {
@@ -91,8 +110,9 @@ function tick(now) {
     }
     const goal = seen(filt[r.band]); L[r.band] += (goal - L[r.band]) * .035;
     const l = L[r.band], x = reduce ? .8 : r.e;
-    r.el.style.fontVariationSettings = `"wght" ${Math.round(100 + 800 * Math.min(1, x * l * 1.08))},"wdth" ${Math.round(50 + 100 * Math.min(1, x * (.3 + .7 * l)))}`;
-    r.el.style.transform = `scale(${(.05 + .95 * l).toFixed(3)})`;
+    r.el.style.fontVariationSettings = `"wght" ${Math.round(100 + 800 * Math.min(1, x * l * 1.08))},"wdth" ${Math.round(50 + (r.max - 50) * Math.min(1, x * (.3 + .7 * l)))}`;
+    const z = .05 + .95 * l;
+    r.el.style.transform = `translateX(${K < .002 ? 0 : (K * (mid - r.el.offsetWidth * z / 2)).toFixed(1)}px) scale(${z.toFixed(3)})`;
   }
 }
 const subs = new Set(); const tell = () => subs.forEach(f => f());

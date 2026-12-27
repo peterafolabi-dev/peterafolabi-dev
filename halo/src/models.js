@@ -35,34 +35,43 @@ function kit() {
 function buildOverEar(accentHex) {
   const m = makeMats(accentHex || '#ff5a2c');
   const { group, parts, add } = kit();
-  const band = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.055, 24, 160, Math.PI), m.metal);
-  band.position.set(0, 0.35, 0);
+  // a flat spring-steel strap, with the head pad on the same circle so the two touch all the way round
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.05, 24, 180, Math.PI), m.metal);
+  band.scale.z = 2; band.position.set(0, 0.35, 0);
   add(group, band, [0, 1, 0], 1.1);
-  const pad = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.13, 20, 120, Math.PI * 0.62), m.leather);
-  pad.rotation.z = Math.PI * 0.19; pad.scale.set(1, 1, 0.9); pad.position.set(0, 0.28, 0);
+  const arc = Math.PI * 0.66;
+  const pad = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.085, 28, 140, arc), m.leather);
+  pad.rotation.z = (Math.PI - arc) / 2; pad.scale.z = 2.1; pad.position.set(0, 0.35, 0);
+  for (const a of [0, arc]) { const end = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 20), m.leather); end.position.set(Math.cos(a) * 1.2, Math.sin(a) * 1.2, 0); pad.add(end); }
   add(group, pad, [0, 0.6, 0], 0.9);
   const cushions = [];
   for (const s of [-1, 1]) {
     const side = new THREE.Group();
     side.position.set(s * 1.32, 0.35, 0);
     group.add(side);
-    const yoke = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.5, 0.2, 4, 0.05), m.satin);
-    yoke.position.set(0, -0.22, 0);
+    // the fork: comes off the band, goes round the cup and holds it at both sides
+    const yoke = new THREE.Mesh(new THREE.TorusGeometry(0.73, 0.04, 20, 90, Math.PI), m.satin);
+    yoke.rotation.y = Math.PI / 2; yoke.position.set(s * 0.12, -0.72, 0);
     add(side, yoke, [s, 0.4, 0], 0.5);
-    const yokeRing = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.03, 12, 32), m.accent);
-    yokeRing.rotation.y = Math.PI / 2; yokeRing.position.set(s * 0.02, -0.02, 0);
-    add(side, yokeRing, [s, 0.9, 0], 0.7);
-    const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.3, 64), m.shell);
-    shell.rotation.z = Math.PI / 2; shell.position.set(s * 0.14, -0.72, 0);
+    for (const z of [-0.7, 0.7]) { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.12, 32), m.satin); pin.rotation.x = Math.PI / 2; pin.position.set(-z, 0, 0); pin.rotation.set(0, 0, Math.PI / 2); yoke.add(pin); }
+    const slide = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.34, 0.24, 6, 0.05), m.satin);
+    slide.position.set(s * 0.04, 0.06, 0);
+    add(side, slide, [s, 0.9, 0], 0.7);
+    // one rounded housing instead of a sharp-edged drum
+    const prof = [[0, 0.21], [0.4, 0.205]];
+    for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; prof.push([0.46 + Math.sin(a) * 0.2, 0.01 + Math.cos(a) * 0.19]); }
+    prof.push([0.66, -0.08], [0.645, -0.13], [0.6, -0.155], [0, -0.155]);
+    const shell = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 96), m.shell);
+    shell.rotation.z = -s * Math.PI / 2; shell.position.set(s * 0.14, -0.72, 0);
     add(side, shell, [s, 0, 0], 1.0);
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.58, 0.07, 64), m.shell);
-    cap.rotation.z = Math.PI / 2; cap.position.set(s * 0.33, -0.72, 0);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.02, 72), m.shell);
+    cap.rotation.z = Math.PI / 2; cap.position.set(s * 0.349, -0.72, 0);
     add(side, cap, [s, 0, 0], 1.7);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.016, 12, 80), m.accent);
-    ring.rotation.y = Math.PI / 2; ring.position.set(s * 0.375, -0.72, 0);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.016, 16, 110), m.accent);
+    ring.rotation.y = Math.PI / 2; ring.position.set(s * 0.352, -0.72, 0);
     add(side, ring, [s, 0, 0], 2.2);
-    const logo = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.025, 12, 48), m.metal);
-    logo.rotation.y = Math.PI / 2; logo.position.set(s * 0.38, -0.72, 0);
+    const logo = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.02, 16, 64), m.metal);
+    logo.rotation.y = Math.PI / 2; logo.position.set(s * 0.362, -0.72, 0);
     add(side, logo, [s, 0, 0], 2.4);
     const driver = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.06, 48), m.driver);
     driver.rotation.z = Math.PI / 2; driver.position.set(-s * 0.1, -0.72, 0);
@@ -70,7 +79,7 @@ function buildOverEar(accentHex) {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), m.accent);
     dome.rotation.z = -s * Math.PI / 2; dome.position.set(-s * 0.13, -0.72, 0);
     add(side, dome, [-s, 0, 0], 1.2);
-    const cushion = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.17, 28, 72), m.fabric);
+    const cushion = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.17, 36, 110), m.fabric);
     cushion.rotation.y = Math.PI / 2; cushion.scale.set(1, 1.12, 1); cushion.position.set(-s * 0.27, -0.72, 0);
     add(side, cushion, [-s, 0, 0], 1.9);
     cushions.push(cushion);

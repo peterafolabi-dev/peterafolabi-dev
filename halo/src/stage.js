@@ -8,7 +8,7 @@ const mobile = () => innerWidth < 860;
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 3 : 2)); // phones have sharper screens
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
@@ -69,14 +69,22 @@ function productView() {
   const base = current?.group.userData.base || 0;
   return { x: xAt(free / 2, camZ), y: targetY - base - b.cy * k, scale: k / mul, camZ, camY: 0, explode: 0, rot: 0.3, tilt: 0.1 };
 }
+/* home: the headset gets clear space of its own. Right of the words on a wide screen, in the gap between them on a phone */
+function homeView(m) {
+  const camZ = 8.6, halfH = camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), b = localBox(), px = innerHeight / (2 * halfH);
+  const mid = m ? 62 + innerHeight * .265 : 70 + innerHeight * .33;
+  const tall = m ? innerHeight * .53 * .5 : innerHeight * .6, wideW = m ? innerWidth * .8 : innerWidth * .33;
+  const k = Math.min(tall / px / b.h, wideW / px / (2 * b.r)) * (m ? 1 : .95);
+  return { x: m ? 0 : xAt(.8, camZ), y: (innerHeight / 2 - mid) / px + 0.1 - (current?.group.userData.base || 0) - b.cy * k, scale: k, camZ, camY: 0.1, explode: 0, rot: -0.5, tilt: 0.1 };
+}
 function view(name) {
   curView = name; floor.visible = visible && name === 'product';
   const m = mobile();
   const v = {
-    home: { x: 0, y: m ? 0.55 : 0.5, scale: m ? 0.62 : 0.86, camZ: 8.6, camY: 0.1, explode: 0, rot: -0.5, tilt: 0.1 },
+    home: homeView(m),
     // you are inside them: one cup each side of the screen, the band over your head
     worn: { x: 0, y: m ? 0.1 : 0.35, scale: Math.max(0.7, halfW(8.6) / (m ? 1.62 : 1.9)), camZ: 8.6, camY: 0, explode: 0, rot: 0, tilt: 0 },
-    product: m ? { x: 0, y: 1.25, scale: 0.9, camZ: 9.5, camY: 0.3, explode: 0, rot: 0.3, tilt: 0.1 } : productView(),
+    product: m ? { x: 0, y: 1.0, scale: 0.78, camZ: 9.5, camY: 0.3, explode: 0, rot: 0.3, tilt: 0.1 } : productView(),
   }[name];
   if (!v) return;
   gsap.to(S, { ...v, duration: reduce ? 0 : 1.2, ease: 'power3.inOut', overwrite: 'auto' });
