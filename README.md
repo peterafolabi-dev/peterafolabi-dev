@@ -74,6 +74,10 @@ Payments run in Paystack test mode. StudyFlow can take up to a minute to load th
 - **ORBIS**: globe that compares the true size of countries. [Demo](https://orbis-atlas-six.vercel.app), [Code](orbis)
 - **SONARA**: browser music studio. [Demo](https://sonara-studio-two.vercel.app), [Code](sonara)
 
+## Contributions
+
+<img src="assets/cards/contributions.svg" width="100%" alt="My real GitHub contributions, day by day for the last 6 months, updated every night">
+
 ## Open source
 
 A [retry fix for the Proofline TypeScript SDK](https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-read-retries), kept in my fork. The original pull request was closed without being merged.
